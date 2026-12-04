@@ -112,18 +112,43 @@ if (canvas && section) {
     box(truck, white, [.08, 3.1, 2.76], [3.12, 2.55, 0]);
     box(truck, blue, [2.95, 2.9, 2.68], [4.65, 2.35, 0]);
     box(truck, darkBlue, [2.55, .48, 2.72], [4.52, 1.12, 0]);
+    // Panoramic split windshield with a deep frame, realistic lower cowl and wipers.
     box(truck, glass, [.12, 1.34, 2.38], [5.98, 2.76, 0]);
-    box(truck, glass, [1.62, 1.22, .045], [4.55, 2.8, 1.35]);
-    box(truck, glass, [1.62, 1.22, .045], [4.55, 2.8, -1.35]);
-    box(truck, chrome, [.12, .12, 2.8], [6.13, 1.16, 0]);
+    box(truck, darkBlue, [.15, .075, 2.48], [6.055, 3.45, 0]);
+    box(truck, darkBlue, [.15, .075, 2.48], [6.055, 2.08, 0]);
+    box(truck, chrome, [.16, 1.28, .055], [6.06, 2.76, 0]);
     for (const z of [-1.47, 1.47]) {
       box(truck, darkBlue, [.16, .65, .14], [5.55, 3, z]);
       box(truck, glass, [.28, .22, .16], [5.58, 3.25, z * 1.04]);
-      box(truck, mat(0xf4f7fa, .3), [.18, .22, .12], [6.12, 1.72, z * .78]);
-      box(truck, mat(0xf2c86b, .35), [.16, .12, .12], [6.13, 1.45, z * .78]);
     }
-    box(truck, mat(0x182330, .6), [.12, .82, 1.4], [6.16, 2, 0]);
-    for (let y = 1.72; y < 2.35; y += .14) box(truck, chrome, [.035, .035, 1.18], [6.23, y, 0]);
+    // Front fascia: sculpted grille, centered Velocity badge, bumper and lower air intake.
+    box(truck, darkBlue, [.14, .76, 1.34], [6.13, 2.02, 0]);
+    box(truck, mat(0x26394f, .42, .48), [.035, .58, 1.12], [6.215, 2.02, 0]);
+    for (let y = 1.78; y <= 2.26; y += .08) {
+      box(truck, chrome, [.045, .025, 1.08], [6.245, y, 0]);
+    }
+    box(truck, blue, [.055, .28, .42], [6.27, 2.02, 0]);
+    box(truck, white, [.06, .17, .24], [6.31, 2.02, 0]);
+    box(truck, darkBlue, [.13, .35, 1.62], [6.14, 1.35, 0]);
+    for (const z of [-.91, .91]) {
+      // Modern stacked LED headlamp units with a bright DRL signature.
+      box(truck, darkBlue, [.18, .56, .48], [6.12, 1.78, z]);
+      box(truck, mat(0xeaf4ff, .22, .25), [.08, .28, .34], [6.225, 1.86, z]);
+      box(truck, mat(0x9bc2ff, .2, .25), [.085, .055, .37], [6.23, 1.61, z]);
+      box(truck, mat(0xf2c86b, .28), [.08, .12, .18], [6.23, 1.42, z]);
+    }
+    // Broad two-stage bumper, corner caps and recovery points.
+    box(truck, darkBlue, [.42, .28, 2.82], [6.05, .91, 0]);
+    box(truck, chrome, [.16, .11, 2.58], [6.28, .98, 0]);
+    for (const z of [-1.2, 1.2]) {
+      box(truck, blue, [.22, .25, .34], [6.19, .91, z]);
+      box(truck, chrome, [.12, .13, .12], [6.32, .72, z]);
+    }
+    // Wipers sit against the lower edge of the windscreen.
+    for (const z of [-.62, .62]) {
+      const wiper = box(truck, mat(0x101b29, .55), [.035, .035, .7], [6.07, 2.12, z]);
+      wiper.rotation.x = z < 0 ? -.18 : .18;
+    }
     box(truck, chrome, [.32, .22, 1.9], [4, .78, 0]);
     box(truck, mat(0x1b2838, .7), [1.25, .48, .62], [2.35, .95, 0]);
 
@@ -298,16 +323,17 @@ if (canvas && section) {
         post.position.z = ((base + travel * 1.1 + 150) % 222) - 150;
       });
 
-      const angle = lerp(-1.02, -1.02 + Math.PI * 1.68, orbit);
-      const radius = lerp(19.5, 15.5, transition);
+      // Finish squarely in front of the cab and hold that composed hero angle.
+      const angle = lerp(-1.02, Math.PI, orbit);
+      const radius = lerp(19.5, 12.5, transition);
       const y = (mobile() ? 8.8 : 7.2) + Math.sin(orbit * Math.PI) * 1.7 - transition * 1.2;
       camera.position.set(
         truck.position.x + Math.sin(angle) * radius,
         y,
         truck.position.z + Math.cos(angle) * radius
       );
-      const lookAhead = -travel - transition * 15;
-      camera.lookAt(0, 2.1 - transition * .7, lookAhead);
+      const lookAhead = -travel - transition * 3.8;
+      camera.lookAt(0, 2.15 - transition * .15, lookAhead);
       camera.fov = lerp(34, 30, transition);
       camera.updateProjectionMatrix();
 
