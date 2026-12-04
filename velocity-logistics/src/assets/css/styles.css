@@ -335,3 +335,19 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
  .cinematic-hero .hero__bottomline{font-size:.46rem}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-hero__scroll i:after{animation:none}}
+
+/* Photographic hero replacement — real truck photography, no toy 3D geometry */
+.cinematic-hero{position:relative;min-height:min(850px,calc(100svh - 5rem));padding:0 0 1.4rem;isolation:isolate;background:#071629;overflow:hidden}
+.cinematic-hero__photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cinematic-hero__photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 54%;transform:scale(1.08);animation:hero-photo-drift 24s ease-in-out infinite alternate;filter:saturate(.88) contrast(1.06)}
+.cinematic-hero__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,28,.96) 0%,rgba(4,14,28,.83) 33%,rgba(4,14,28,.28) 72%,rgba(4,14,28,.12) 100%),linear-gradient(0deg,rgba(4,14,28,.78),transparent 32%,rgba(4,14,28,.12))}
+@keyframes hero-photo-drift{0%{transform:scale(1.08) translate3d(0,0,0)}100%{transform:scale(1.17) translate3d(-1.4%,1%,0)}}
+.cinematic-hero__content{position:relative;z-index:2;min-height:min(760px,calc(100svh - 8rem));display:flex;align-items:center}
+.cinematic-hero .hero__copy{padding-block:4rem;max-width:620px}
+.cinematic-hero .hero__trust{margin-top:3rem}
+.cinematic-hero__scroll{position:absolute;left:50%;bottom:5rem;display:flex;align-items:center;gap:1rem;transform:translateX(-50%);color:#d5e4f8;font-size:.58rem;font-weight:800;letter-spacing:.2em;white-space:nowrap}
+.cinematic-hero__scroll i{display:block;width:46px;height:1px;background:#5796f7;position:relative;overflow:hidden}
+.cinematic-hero__scroll i:after{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-100%);animation:scroll-line 1.8s ease-in-out infinite}
+@media(max-width:820px){.cinematic-hero{min-height:760px}.cinematic-hero__content{min-height:0;padding-top:4rem;padding-bottom:13rem}.cinematic-hero__photo img{object-position:60% center}.cinematic-hero__shade{background:linear-gradient(180deg,rgba(4,14,28,.94) 0%,rgba(4,14,28,.76) 40%,rgba(4,14,28,.22) 100%),linear-gradient(90deg,rgba(4,14,28,.35),transparent)}}
+@media(max-width:560px){.cinematic-hero{min-height:740px}.cinematic-hero__content{padding-top:3rem;padding-bottom:12rem}.cinematic-hero h1{font-size:clamp(3.2rem,13vw,4.5rem)}.cinematic-hero__photo img{object-position:62% center}.cinematic-hero__scroll{bottom:4.6rem}}
+@media(prefers-reduced-motion:reduce){.cinematic-hero__photo img{animation:none;transform:none}.cinematic-hero__scroll i:after{animation:none}}
