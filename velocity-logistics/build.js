@@ -102,17 +102,70 @@ const reveal = ' data-reveal';
 const R = {};
 
 R.hero = (s, from) => `
-<section class="hero">
-  <div class="container hero__grid">
+<section class="hero hero--velocity">
+  <div class="hero__grid container">
     <div class="hero__copy">
-      ${s.eyebrow ? `<p class="eyebrow">${esc(s.eyebrow)}</p>` : ""}
+      <p class="hero__eyebrow"><span class="hero__eyebrow-line"></span>${esc(s.eyebrow || biz.name)}</p>
       <h1>${esc(s.headline)}</h1>
       <p class="hero__text">${esc(s.text)}</p>
       <div class="btn-row">${btn(from, s.primaryCta)}${btn(from, s.secondaryCta, "ghost")}</div>
-      ${s.highlights?.length ? `<ul class="ticks">${s.highlights.map((h) => `<li>${icon("check", "icon icon--sm")}${esc(h)}</li>`).join("")}</ul>` : ""}
+      <div class="hero__trust"><span class="hero__trust-mark">01</span><span>Transport requirements.<br><strong>Handled with clarity.</strong></span></div>
     </div>
-    <div class="hero__media">${img(from, s.image, { eager: true, sizes: "(min-width: 900px) 46vw, 100vw" })}</div>
+    <div class="hero__stage" aria-label="Animated illustration of a modern freight truck">
+      <div class="hero__stage-grid" aria-hidden="true"></div>
+      <div class="hero__stage-label"><span>VELOCITY / LOGISTICS</span><span>MOVE WITH PURPOSE</span></div>
+      <div class="truck-scene" aria-hidden="true">
+        <div class="truck-shadow"></div>
+        <svg class="truck-3d" viewBox="0 0 900 470" role="presentation" focusable="false">
+          <defs>
+            <linearGradient id="trailerSide" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f8fbff"/><stop offset=".55" stop-color="#dce7f5"/><stop offset="1" stop-color="#9eb5d2"/></linearGradient>
+            <linearGradient id="trailerTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9cbe1"/></linearGradient>
+            <linearGradient id="cabSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d78f1"/><stop offset="1" stop-color="#1044ad"/></linearGradient>
+            <linearGradient id="cabFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3989ff"/><stop offset="1" stop-color="#1457d9"/></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142a49"/><stop offset="1" stop-color="#52769f"/></linearGradient>
+            <linearGradient id="wheel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#424c5c"/><stop offset=".5" stop-color="#101722"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+            <filter id="truckDepth" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#071a35" flood-opacity=".24"/></filter>
+          </defs>
+          <g filter="url(#truckDepth)">
+            <path d="M115 108 563 55 784 126 333 190Z" fill="url(#trailerTop)"/>
+            <path d="M115 108 563 55 563 286 115 340Z" fill="url(#trailerSide)"/>
+            <path d="M563 55 784 126 784 357 563 286Z" fill="#b8cbe2"/>
+            <path d="M128 121 550 72 550 270 128 319Z" fill="#edf3fa" opacity=".6"/>
+            <path d="M146 145 531 100" stroke="#fff" stroke-width="5" opacity=".75"/>
+            <path d="M579 76 769 138 769 341 579 279Z" fill="#8fa7c5" opacity=".28"/>
+            <path d="M160 322 565 274 565 299 160 348Z" fill="#52657e"/>
+            <path d="M566 278 787 348 787 371 566 304Z" fill="#43536a"/>
+            <path d="M595 281 704 315 704 333 595 299Z" fill="#1457d9"/>
+            <path d="M545 253 617 244 654 283 654 380 543 395 520 359 520 290Z" fill="url(#cabSide)"/>
+            <path d="M617 244 713 273 760 329 760 389 654 380 654 283Z" fill="url(#cabFront)"/>
+            <path d="M624 257 690 277 727 321 660 303Z" fill="url(#glass)" stroke="#9dc2f5" stroke-width="4"/>
+            <path d="M698 280 746 331 746 356 698 342Z" fill="#17365e"/>
+            <path d="M661 307 749 332" stroke="#8db8ee" stroke-width="3" opacity=".8"/>
+            <path d="M544 290 570 285 570 371 544 375Z" fill="#0c388d"/>
+            <path d="M713 367 759 374 759 389 713 385Z" fill="#092f7b"/>
+            <path d="M751 342 770 348 770 368 751 362Z" fill="#d8e8ff"/>
+            <path d="M542 365 657 351 657 382 542 397Z" fill="#0b2f71"/>
+            <path d="M567 377 626 369 626 382 567 390Z" fill="#a9caff"/>
+            <path d="M344 181 344 296" stroke="#fff" stroke-width="3" opacity=".5"/>
+            <path d="M365 178 365 293" stroke="#8ea8c7" stroke-width="2" opacity=".5"/>
+            <path d="M394 174 394 290" stroke="#8ea8c7" stroke-width="2" opacity=".5"/>
+            <path d="M423 170 423 287" stroke="#8ea8c7" stroke-width="2" opacity=".5"/>
+            <path d="M452 166 452 283" stroke="#8ea8c7" stroke-width="2" opacity=".5"/>
+            <path d="M480 162 480 279" stroke="#8ea8c7" stroke-width="2" opacity=".5"/>
+            <path d="M116 340 333 276 333 300 116 365Z" fill="#d6e2f0"/>
+            <g class="truck-wheel" transform="translate(230 333)"><ellipse rx="48" ry="62" fill="#0a111d"/><ellipse rx="34" ry="46" fill="url(#wheel)"/><ellipse rx="17" ry="24" fill="#8fa1b7"/><ellipse rx="7" ry="10" fill="#e4edf8"/></g>
+            <g class="truck-wheel" transform="translate(476 304)"><ellipse rx="43" ry="57" fill="#0a111d"/><ellipse rx="30" ry="42" fill="url(#wheel)"/><ellipse rx="15" ry="21" fill="#8fa1b7"/><ellipse rx="6" ry="9" fill="#e4edf8"/></g>
+            <g class="truck-wheel" transform="translate(693 390)"><ellipse rx="43" ry="57" fill="#0a111d"/><ellipse rx="30" ry="42" fill="url(#wheel)"/><ellipse rx="15" ry="21" fill="#8fa1b7"/><ellipse rx="6" ry="9" fill="#e4edf8"/></g>
+            <path d="M185 270 305 255" stroke="#fff" stroke-width="5" opacity=".7"/>
+            <path d="M562 252 621 245" stroke="#a9cbf6" stroke-width="4"/>
+          </g>
+          <path d="M80 404 802 404" stroke="#1457d9" stroke-width="2" opacity=".24" stroke-dasharray="8 12"/>
+        </svg>
+      </div>
+      <div class="hero__stage-caption"><span>ROAD FREIGHT</span><span class="hero__stage-dot"></span><span>BUSINESS LOGISTICS</span></div>
+    </div>
   </div>
+  <div class="hero__bottomline container"><span>BUILT AROUND YOUR ROUTE</span><span>VELOCITY LOGISTICS GROUP</span></div>
 </section>`;
 
 R.pageHeader = (s, from) => `
