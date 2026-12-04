@@ -103,7 +103,10 @@ const R = {};
 
 R.hero = (s, from) => `
 <section class="hero hero--velocity cinematic-hero" id="top">
-  <div class="cinematic-hero__canvas" aria-hidden="true"><canvas id="velocity-3d-canvas"></canvas><div class="cinematic-hero__vignette"></div></div>
+  <div class="cinematic-hero__photo" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1720127601642-7c3a7ba88f5f?auto=format&fit=crop&w=2400&q=85" alt="" fetchpriority="high">
+    <div class="cinematic-hero__shade"></div>
+  </div>
   <div class="hero__grid container cinematic-hero__content">
     <div class="hero__copy">
       <p class="hero__eyebrow"><span class="hero__eyebrow-line"></span>${esc(s.eyebrow || biz.name)}</p>
@@ -111,11 +114,6 @@ R.hero = (s, from) => `
       <p class="hero__text">${esc(s.text)}</p>
       <div class="btn-row">${btn(from, s.primaryCta)}${btn(from, s.secondaryCta, "ghost")}</div>
       <div class="hero__trust"><span class="hero__trust-mark">01</span><span>Transport requirements.<br><strong>Handled with clarity.</strong></span></div>
-    </div>
-    <div class="cinematic-hero__visual" aria-hidden="true">
-      <div class="cinematic-hero__orbit cinematic-hero__orbit--one"></div><div class="cinematic-hero__orbit cinematic-hero__orbit--two"></div>
-      <div class="cinematic-hero__visual-label"><span>VELOCITY / 001</span><span>ROAD FREIGHT</span></div>
-      <div class="cinematic-hero__visual-note">MOVING BUSINESS FORWARD</div>
     </div>
   </div>
   <div class="cinematic-hero__scroll"><span>SCROLL TO EXPLORE</span><i></i></div>
@@ -644,7 +642,6 @@ ${body}
 ${footer(from)}
 ${key === "contact" ? "" : waFloat()}
 <script src="${attr(prefixFor(key))}assets/js/main.js" defer></script>
-${key === "home" ? `<script type="module" src="${attr(prefixFor(key))}assets/js/velocity-3d.js"></script>` : ""}
 </body>
 </html>
 `;
