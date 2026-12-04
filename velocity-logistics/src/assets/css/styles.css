@@ -379,3 +379,49 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
 @media(max-width:820px){.cinematic-hero{min-height:760px}.cinematic-hero__content{min-height:0;padding-top:4rem;padding-bottom:12rem}.cinematic-hero__stage canvas{min-height:540px}.cinematic-hero__shade{background:linear-gradient(180deg,rgba(4,13,26,.96) 0%,rgba(4,13,26,.7) 43%,rgba(4,13,26,.1) 100%)}.scene-story{min-height:690px;padding:4rem 0}.scene-story__content{min-height:560px;justify-content:flex-start;padding-top:2rem}.scene-story__stage canvas{min-height:690px}.scene-story__stage:after{background:linear-gradient(180deg,rgba(5,16,30,.96),rgba(5,16,30,.65) 45%,rgba(5,16,30,.08))}}
 @media(max-width:560px){.cinematic-hero{min-height:720px}.cinematic-hero__content{padding-top:3rem;padding-bottom:11rem}.cinematic-hero h1{font-size:clamp(3.2rem,13vw,4.5rem)}.cinematic-hero__stage canvas{min-height:500px}.cinematic-hero__scroll{bottom:4.6rem}.scene-story{min-height:660px}.scene-story__content{min-height:560px}.scene-story__stage canvas{min-height:660px}.scene-story__content h2{font-size:clamp(2.7rem,12vw,4.2rem)}}
 @media(prefers-reduced-motion:reduce){.cinematic-hero__scroll i:after{animation:none}}
+
+/* Lightweight self-contained 3D truck motion — no external model, video or JS engine */
+.cinematic-hero{position:relative;min-height:min(850px,calc(100svh - 5rem));isolation:isolate;overflow:hidden;background:#06162a}
+.cinematic-hero__stage{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 75% 42%,#214a7a 0%,#102b4b 37%,#06162a 78%)}
+.cinematic-hero__stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,28,.98) 0%,rgba(4,14,28,.9) 32%,rgba(4,14,28,.18) 72%,rgba(4,14,28,.1)),linear-gradient(0deg,rgba(4,14,28,.8),transparent 42%);z-index:2}
+.truck-scene{position:absolute;inset:0;perspective:1100px;overflow:hidden}
+.truck-scene__glow{position:absolute;width:55vw;height:55vw;max-width:700px;max-height:700px;right:4%;top:2%;border-radius:50%;background:radial-gradient(circle,rgba(44,119,220,.32),rgba(20,87,217,.08) 48%,transparent 70%);filter:blur(8px)}
+.truck-scene__truck{position:absolute;width:min(77vw,1020px);height:auto;right:-1%;top:47%;overflow:visible;transform-origin:55% 60%;transform:translateY(-42%) rotateY(-13deg) rotateX(2deg) scale(.94);filter:drop-shadow(0 38px 34px rgba(0,0,0,.42));animation:truck-enter 1.65s cubic-bezier(.16,.75,.22,1) both,truck-cruise 8s 1.7s ease-in-out infinite}
+.truck-scene__body{transform-origin:55% 60%;animation:truck-suspension 4.5s 1.8s ease-in-out infinite}
+.truck-wheel{transform-box:fill-box;transform-origin:center;animation:wheel-turn 2.8s linear infinite}
+.truck-scene__road{position:absolute;left:28%;right:-8%;bottom:9%;height:20%;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;background:linear-gradient(180deg,rgba(40,62,87,.1),rgba(3,10,20,.95));border-top:1px solid rgba(169,204,246,.3)}
+.truck-scene__road i{position:absolute;top:48%;width:10%;height:3px;background:#d9e9ff;box-shadow:0 0 14px rgba(135,186,255,.5);animation:road-dash 2.2s linear infinite}
+.truck-scene__road i:nth-child(1){left:5%}.truck-scene__road i:nth-child(2){left:42%;animation-delay:-.7s}.truck-scene__road i:nth-child(3){left:79%;animation-delay:-1.4s}
+.truck-scene__caption{position:absolute;right:9%;bottom:15%;z-index:1;color:#b8d6ff;font-size:.62rem;font-weight:800;letter-spacing:.2em}
+@keyframes truck-enter{from{opacity:0;transform:translate(10%, -35%) rotateY(-24deg) rotateX(4deg) scale(.82)}to{opacity:1;transform:translateY(-42%) rotateY(-13deg) rotateX(2deg) scale(.94)}}
+@keyframes truck-cruise{0%,100%{margin-top:0}50%{margin-top:-9px}}
+@keyframes truck-suspension{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes wheel-turn{to{transform:rotate(360deg)}}
+@keyframes road-dash{from{transform:translateX(20%);opacity:0}20%{opacity:.8}to{transform:translateX(-140%);opacity:0}}
+.cinematic-hero__content{position:relative;z-index:3;min-height:min(760px,calc(100svh - 8rem));display:flex;align-items:center}
+.cinematic-hero .hero__copy{padding-block:4rem;max-width:620px}
+.cinematic-hero .hero__eyebrow{color:#a8cbff}
+.cinematic-hero h1,.cinematic-hero .hero__text{color:#fff}
+.cinematic-hero .btn--primary{background:#1457d9}
+.cinematic-hero .btn--ghost{border-color:#a8bfdc;color:#fff}
+.scene-story{position:relative;min-height:700px;padding:clamp(5rem,10vw,9rem) 0;isolation:isolate;overflow:hidden;background:#091a2d;color:#fff}
+.scene-story__yard{position:absolute;inset:0;overflow:hidden;z-index:-1;background:linear-gradient(120deg,#0b1c30,#1b3d63 55%,#0b1c30)}
+.scene-story__yard:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,30,.97),rgba(5,16,30,.78) 42%,rgba(5,16,30,.18)),linear-gradient(0deg,rgba(5,16,30,.8),transparent 60%)}
+.yard-grid{position:absolute;left:25%;right:-10%;bottom:-10%;height:72%;transform:perspective(650px) rotateX(58deg);transform-origin:bottom;background:linear-gradient(rgba(160,194,233,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(160,194,233,.18) 1px,transparent 1px);background-size:65px 65px}
+.yard-warehouse{position:absolute;right:7%;top:22%;width:45%;height:30%;background:linear-gradient(145deg,#a9bfd9,#526f91 65%,#2a4567);clip-path:polygon(0 16%,82% 0,100% 18%,100% 100%,0 100%);box-shadow:0 20px 55px #020914}
+.yard-warehouse i{position:relative;display:inline-block;width:13%;height:48%;margin:12% 2% 0 4%;background:linear-gradient(90deg,#09192b,#1c3857);border:2px solid rgba(220,236,255,.35)}
+.yard-truck{position:absolute;width:22%;height:12%;border-radius:8px;background:linear-gradient(180deg,#f8fbff,#b3c8e2);box-shadow:0 22px 25px rgba(0,0,0,.35);transform:skewY(-8deg);animation:yard-arrive 7s ease-in-out infinite}
+.yard-truck:before{content:"";position:absolute;right:-20%;top:12%;width:24%;height:88%;background:linear-gradient(120deg,#4b91f4,#1047a7);clip-path:polygon(0 0,70% 0,100% 100%,0 100%)}
+.yard-truck:after{content:"";position:absolute;left:15%;bottom:-18%;width:17%;height:38%;border-radius:50%;background:#07101d;box-shadow:130px 0 #07101d}
+.yard-truck--one{right:18%;bottom:27%}.yard-truck--two{right:45%;bottom:18%;transform:scale(.72) skewY(-8deg);animation-delay:-3.5s}
+.yard-route{position:absolute;right:12%;bottom:10%;width:48%;height:28%;border:2px solid rgba(134,190,255,.45);border-left-color:transparent;border-top-color:transparent;border-radius:0 0 65% 0;transform:skewY(-8deg)}
+@keyframes yard-arrive{0%,100%{translate:0 0}50%{translate:-24px 0}}
+.scene-story__content{position:relative;z-index:2;min-height:540px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.scene-story__content .eyebrow,.scene-story__index{color:#a8cbff}
+.scene-story__content h2{max-width:10ch;color:#fff;font-size:clamp(2.8rem,6vw,6rem)}
+.scene-story__content>p:not(.eyebrow){max-width:29rem;color:#d0dced;font-size:1.1rem}
+.scene-story__index{margin-top:2.5rem;font-size:.62rem;font-weight:800;letter-spacing:.18em}
+@media(max-width:820px){.cinematic-hero{min-height:760px}.cinematic-hero__content{min-height:0;padding-top:4rem;padding-bottom:12rem}.truck-scene__truck{width:100vw;right:-20%;top:66%;transform:translateY(-40%) rotateY(-10deg) scale(.9);animation:truck-enter-mobile 1.5s cubic-bezier(.16,.75,.22,1) both,truck-cruise 8s 1.6s ease-in-out infinite}.truck-scene__caption{right:8%;bottom:10%}.truck-scene__road{left:8%;bottom:4%;height:17%}.cinematic-hero__stage:before{background:linear-gradient(180deg,rgba(4,14,28,.96),rgba(4,14,28,.76) 40%,rgba(4,14,28,.18) 100%)}.scene-story{min-height:660px}.yard-warehouse{right:-5%;top:36%;width:75%;height:25%}.yard-grid{left:0;height:50%}.yard-truck--one{right:10%;bottom:20%}.yard-truck--two{right:45%;bottom:13%}}
+@keyframes truck-enter-mobile{from{opacity:0;transform:translate(12%,-34%) rotateY(-15deg) scale(.78)}to{opacity:1;transform:translateY(-40%) rotateY(-10deg) scale(.9)}}
+@media(max-width:560px){.cinematic-hero{min-height:740px}.cinematic-hero__content{padding-top:3rem;padding-bottom:10rem}.cinematic-hero h1{font-size:clamp(3.2rem,13vw,4.5rem)}.truck-scene__truck{width:118vw;right:-29%;top:69%}.truck-scene__caption{font-size:.48rem;bottom:8%}.scene-story__content{min-height:560px}.scene-story__content h2{font-size:clamp(2.7rem,12vw,4.2rem)}}
+@media(prefers-reduced-motion:reduce){.truck-scene__truck,.truck-scene__body,.truck-wheel,.truck-scene__road i,.yard-truck{animation:none!important}.cinematic-hero__scroll i:after{animation:none}}
