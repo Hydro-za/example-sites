@@ -106,36 +106,20 @@ R.hero = (s, from) => `
  <div class="cinematic-hero__stage" aria-hidden="true">
   <div class="truck-scene">
    <div class="truck-scene__glow"></div>
-   <svg class="truck-scene__truck" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-     <linearGradient id="trailer" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9db5d2"/></linearGradient>
-     <linearGradient id="cab" x2="1" y2="1"><stop stop-color="#68a7ff"/><stop offset=".5" stop-color="#1457d9"/><stop offset="1" stop-color="#082b70"/></linearGradient>
-     <linearGradient id="window" x2="1" y2="1"><stop stop-color="#bce3ff"/><stop offset="1" stop-color="#102c4c"/></linearGradient>
-     <linearGradient id="rubber" x2="1" y2="1"><stop stop-color="#526277"/><stop offset=".5" stop-color="#111c2b"/><stop offset="1" stop-color="#02060c"/></linearGradient>
-     <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
-    </defs>
-    <ellipse cx="475" cy="435" rx="360" ry="28" fill="#020914" opacity=".7" filter="url(#blur)"/>
-    <g class="truck-scene__body">
-     <path d="M105 150 580 116 657 151 657 352 105 389Z" fill="url(#trailer)" stroke="#eaf3ff" stroke-width="3"/>
-     <path d="M105 150 580 116 657 151 181 185Z" fill="#f9fcff"/>
-     <path d="M580 116 657 151 657 352 580 318Z" fill="#829fbe"/>
-     <path d="M133 171 570 140" stroke="#fff" stroke-width="5" opacity=".8"/>
-     <path d="M657 178 740 171Q775 174 797 213L821 306 821 350 657 362Z" fill="url(#cab)" stroke="#6caaff" stroke-width="3"/>
-     <path d="M681 188 736 182Q762 184 780 213L793 255 681 263Z" fill="url(#window)" stroke="#b4d9ff" stroke-width="5"/>
-     <path d="M665 270 811 262 821 309 661 333Z" fill="#1457d9"/>
-     <path d="M661 338 819 319 821 350 657 362Z" fill="#082b70"/>
-     <path d="M682 365 814 353 814 376 679 389Z" fill="#09192b"/>
-     <path d="M688 390 812 378" stroke="#e8f3ff" stroke-width="9" stroke-linecap="round"/>
-     <path d="M810 233 831 239 835 259 817 254Z" fill="#8fc1ff"/>
-     <path d="M656 179 674 176 674 219 656 222Z" fill="#16365c"/>
-     <path d="M120 391 817 354" stroke="#081629" stroke-width="12"/>
-     <path d="M150 382 150 402M564 365 564 401M622 361 622 396" stroke="#9db4d0" stroke-width="8"/>
-     <g class="truck-wheel"><ellipse cx="251" cy="398" rx="43" ry="51" fill="#030912"/><ellipse cx="251" cy="398" rx="29" ry="37" fill="url(#rubber)"/><circle cx="251" cy="398" r="18" fill="#b8c9dd"/><circle cx="251" cy="398" r="8" fill="#354e6c"/></g>
-     <g class="truck-wheel"><ellipse cx="570" cy="380" rx="42" ry="50" fill="#030912"/><ellipse cx="570" cy="380" rx="28" ry="36" fill="url(#rubber)"/><circle cx="570" cy="380" r="17" fill="#b8c9dd"/><circle cx="570" cy="380" r="7" fill="#354e6c"/></g>
-     <g class="truck-wheel"><ellipse cx="754" cy="370" rx="42" ry="50" fill="#030912"/><ellipse cx="754" cy="370" rx="28" ry="36" fill="url(#rubber)"/><circle cx="754" cy="370" r="17" fill="#b8c9dd"/><circle cx="754" cy="370" r="7" fill="#354e6c"/></g>
-     <path d="M684 346 697 343 697 369 684 372Z M704 343 717 340 717 366 704 369Z" fill="#eaf4ff"/>
-    </g>
-   </svg>
+   <div class="truck-3d-wrap">
+    <div class="truck-3d-model">
+     <div class="truck-trailer">
+      <i class="trailer-face trailer-side"></i><i class="trailer-face trailer-roof"></i><i class="trailer-face trailer-front"></i><i class="trailer-face trailer-rear"></i>
+      <i class="trailer-stripe"></i><i class="trailer-logo">VELOCITY</i>
+     </div>
+     <div class="truck-cab">
+      <i class="cab-face cab-side"></i><i class="cab-face cab-front"></i><i class="cab-face cab-roof"></i><i class="cab-face cab-back"></i>
+      <i class="cab-window"></i><i class="cab-grille"></i><i class="cab-bumper"></i><i class="cab-light cab-light--one"></i><i class="cab-light cab-light--two"></i>
+     </div>
+     <div class="truck-wheel truck-wheel--rear"><i></i></div><div class="truck-wheel truck-wheel--middle"><i></i></div><div class="truck-wheel truck-wheel--front"><i></i></div>
+     <div class="truck-shadow"></div>
+    </div>
+   </div>
    <div class="truck-scene__road"><i></i><i></i><i></i></div>
    <div class="truck-scene__caption">VELOCITY / ROAD FREIGHT</div>
   </div><div class="cinematic-hero__shade"></div>
