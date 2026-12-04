@@ -1,125 +1,81 @@
 /**
- * SITE CONFIGURATION: the single source of truth.
- *
- * TEMPLATE VERSION. Every value below is neutral placeholder content.
- * To build a real site: replace the placeholders (or paste this file into ChatGPT/Claude
- * together with CUSTOMISE-PROMPT.md), add real images to src/assets/img, then run `node build.js`.
- * The build prints a launch checklist of anything still unfinished.
- *
- * While `site.indexable` is false the build adds noindex and blocks crawlers,
- * so unfinished content can never be indexed by accident.
+ * Velocity Logistics Group — website configuration.
+ * Contact details and operating claims are intentionally left blank until confirmed.
  */
 module.exports = {
-  /* ------------------------------------------------------------------ */
-  /* BUSINESS                                                            */
-  /* ------------------------------------------------------------------ */
   business: {
-    name: "Your Business Name",
-    legalName: "Your Business Name (Pty) Ltd",
-    industry: "Your industry",
-    tagline: "Your tagline goes here.",
-    shortDescription: "A short description of what your business does and who it helps.",
-    foundedYear: null, // e.g. 2012. Leave null to hide "since" mentions.
-    // Schema.org type. Use the most specific one that fits, e.g. "HomeAndConstructionBusiness",
-    // "Dentist", "Restaurant", "LegalService", "Store", "AutoRepair", "ProfessionalService".
-    schemaType: "LocalBusiness",
-    priceRange: null, // e.g. "$$". Leave null if unknown.
-    areaServed: [], // e.g. ["Cape Town", "Stellenbosch"]. Used in structured data.
-    // Logo slot. type:
-    //   "image+name"  logo image on the LEFT with the business name beside it
-    //   "image"       logo image only (for logos that already include the name)
-    //   "text"        letter badge + name, no image needed
-    // Replace src with your logo (SVG or PNG), then set width/height to its display size in px.
-    // srcOnDark: optional light version for the dark footer. Without it the logo sits on a white tile.
+    name: "Velocity Logistics Group",
+    legalName: "",
+    industry: "Transport and logistics",
+    tagline: "Moving business forward.",
+    shortDescription: "Transport and logistics support for businesses that need dependable movement of goods.",
+    foundedYear: null,
+    schemaType: "MovingCompany",
+    priceRange: null,
+    areaServed: [],
     logo: {
       type: "image+name",
-      src: "assets/img/logo-placeholder.svg",
+      src: "assets/img/velocity-mark.svg",
       srcOnDark: "",
-      alt: "Your Business Name logo",
-      width: 44,
-      height: 44,
-      mark: "Y", // letter used for the "text" type and the generated favicon
+      alt: "Velocity Logistics Group logo",
+      width: 46,
+      height: 46,
+      mark: "V",
     },
   },
 
-  /* ------------------------------------------------------------------ */
-  /* SITE / TECHNICAL                                                    */
-  /* ------------------------------------------------------------------ */
   site: {
-    url: "https://www.example.com", // production origin, no trailing slash
+    url: "https://velocity-logistics-group.vercel.app",
     language: "en",
     locale: "en_ZA",
-    // Keep false until real content is in place. true = indexable by search engines.
     indexable: false,
     outputDir: "dist",
-    ogImage: "assets/img/og-default.png", // 1200x630 PNG/JPG for social sharing
+    ogImage: "assets/img/og-default.png",
     titleSeparator: " | ",
   },
 
-  /* ------------------------------------------------------------------ */
-  /* THEME: colours, type, shape                                         */
-  /* ------------------------------------------------------------------ */
   theme: {
     colors: {
-      primary: "#0f766e", // main brand colour (buttons, links, accents)
-      primaryDark: "#115e59", // hover state
-      onPrimary: "#ffffff", // text colour on primary
-      accent: "#b45309", // secondary highlight (used sparingly)
-      ink: "#111827", // body text and dark sections
-      muted: "#4b5563", // secondary text
-      line: "#e5e7eb", // hairline borders
-      surface: "#f3f5f7", // alternate section background
-      background: "#ffffff", // page background
+      primary: "#1457D9",
+      primaryDark: "#0D3EAA",
+      onPrimary: "#ffffff",
+      accent: "#6EA8FF",
+      ink: "#101B2D",
+      muted: "#596579",
+      line: "#E2E8F0",
+      surface: "#F3F6FA",
+      background: "#ffffff",
     },
     fonts: {
-      // Modern sans-serif pairing with system-font fallbacks.
-      // Set googleFontsUrl to null to use only system fonts (fastest, no download).
       heading: '"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
       body: '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
-      googleFontsUrl:
-        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+      googleFontsUrl: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
     },
-    radius: "8px", // corner radius: "0" for sharp, "12px" for softer
+    radius: "10px",
   },
 
-  /* ------------------------------------------------------------------ */
-  /* CONTACT                                                             */
-  /* ------------------------------------------------------------------ */
   contact: {
-    email: "hello@example.com", // PLACEHOLDER
-    phone: "+00 000 000 0000", // PLACEHOLDER (display format)
-    phoneHref: "+000000000000", // digits for tel: links
-    whatsapp: "000000000000", // PLACEHOLDER: international format, no + or spaces. "" hides the buttons
-    whatsappMessage: "Hello, I'd like to make an enquiry.",
-    whatsappFloating: true, // floating chat button on every page except Contact
+    email: "",
+    phone: "",
+    phoneHref: "",
+    whatsapp: "",
+    whatsappMessage: "Hello, I would like to enquire about your transport and logistics services.",
+    whatsappFloating: false,
     address: {
-      street: "123 Street Name", // PLACEHOLDER
-      locality: "Your City",
-      region: "Your Province",
-      postalCode: "0000",
+      street: "",
+      locality: "",
+      region: "",
+      postalCode: "",
       country: "ZA",
-      countryName: "Your Country",
+      countryName: "South Africa",
     },
-    // Google Maps: paste the "Embed a map" src URL. "" hides the map.
     mapEmbedUrl: "",
-    mapLink: "", // link to open the location in Google Maps
-    // days: schema.org day names. closed: true shows "Closed". Example hours: replace with your own.
-    hours: [
-      { label: "Monday – Friday", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
-      { label: "Saturday", days: ["Saturday"], opens: "09:00", closes: "13:00" },
-      { label: "Sunday and public holidays", days: [], closed: true },
-    ],
-    social: [
-      // { name: "Facebook", url: "https://facebook.com/yourpage" }
-      // Supported icons: Facebook, Instagram, LinkedIn, X, YouTube, TikTok
-    ],
+    mapLink: "",
+    hours: [],
+    social: [],
   },
 
-  /* ------------------------------------------------------------------ */
-  /* NAVIGATION + FOOTER                                                 */
-  /* ------------------------------------------------------------------ */
-  // Slim contact strip above the header. enabled: false removes it.
-  topBar: { enabled: true, message: "", showHours: true, showEmail: true },
+  topBar: { enabled: false, message: "", showHours: false, showEmail: false },
 
   nav: {
     items: [
@@ -128,189 +84,141 @@ module.exports = {
       { page: "services", label: "Services" },
       { page: "contact", label: "Contact" },
     ],
-    cta: { label: "Get a quote", page: "contact", query: "?enquiry=quote" },
+    cta: { label: "Request a quote", page: "contact", query: "?enquiry=quote" },
   },
+
   footer: {
-    blurb: "A short line about your business that appears in the footer of every page.",
-    columns: ["explore", "contact", "hours"], // order of footer columns
+    blurb: "Transport and logistics support built around the needs of your business.",
+    columns: ["explore", "contact"],
     legal: "All rights reserved.",
-    extraLinks: [], // e.g. { label: "Privacy policy", href: "/privacy" } (page must exist)
-    // Credit line at the very bottom of every page. Set enabled: false to hide it.
+    extraLinks: [],
     credit: { enabled: true, text: "Website by", name: "Flowline Studio", url: "https://flowlinestudio.co.za" },
   },
 
-  /* ------------------------------------------------------------------ */
-  /* CONTACT FORM                                                        */
-  /* ------------------------------------------------------------------ */
   form: {
-    // "/api/contact" is the built-in Vercel function (api/contact.js) that emails enquiries through
-    // Resend. It needs RESEND_API_KEY and CONTACT_TO set in Vercel (see README). You can also use
-    // Formspree, Getform, Basin or your own API. Leave "" to show the honest "not connected" message.
     endpoint: "/api/contact",
-    enquiryTypes: ["General enquiry", "Request a quote", "Existing customer", "Something else"],
-    quoteType: "Request a quote", // pre-selected when arriving from a service button
+    enquiryTypes: ["Request a quote", "Road freight enquiry", "General enquiry", "Something else"],
+    quoteType: "Request a quote",
     messages: {
-      success: "Thank you. Your message has been sent and we'll reply as soon as we can.",
-      error: "Sorry, something went wrong and your message was not sent. Please try again, or contact us by phone or email.",
-      notConnected: "Online sending isn't set up yet, so your message has not been sent. Use the button below to send it by email instead.",
+      success: "Thank you. Your enquiry has been sent and the team will be in touch.",
+      error: "Your message could not be sent. Please try again or use the contact details shown on this page.",
+      notConnected: "Online enquiries are not connected yet. Please contact the business directly.",
     },
-    privacyNote: "We only use your details to respond to your enquiry.",
+    privacyNote: "Your details will only be used to respond to your enquiry.",
   },
 
-  /* ------------------------------------------------------------------ */
-  /* SERVICES / PRODUCTS (shared by Home and Services pages)             */
-  /* For products: set itemLabel to "product", fill `price` on each item.*/
-  /* ------------------------------------------------------------------ */
   catalogue: {
-    itemLabel: "service", // "service" | "product" | "treatment" ...
+    itemLabel: "service",
     itemLabelPlural: "services",
     items: [
       {
-        id: "service-one",
+        id: "road-freight",
         icon: "layers",
-        name: "Service One",
-        summary: "One sentence describing this service and who it is for.",
-        description:
-          "Describe this service in two or three sentences: what the customer gets, how it works and why it matters to them.",
-        benefits: ["Benefit one", "Benefit two", "Benefit three"],
-        price: null, // e.g. { from: "$100", unit: "per visit", note: "excl. materials" }
-        cta: "Enquire about this service",
-        featured: true,
-        image: { src: "assets/img/placeholder-service-1.svg", alt: "Placeholder image for Service One", width: 1200, height: 900 },
-      },
-      {
-        id: "service-two",
-        icon: "wrench",
-        name: "Service Two",
-        summary: "One sentence describing this service and who it is for.",
-        description:
-          "Describe this service in two or three sentences: what the customer gets, how it works and why it matters to them.",
-        benefits: ["Benefit one", "Benefit two", "Benefit three"],
+        name: "Road Freight",
+        summary: "Road transport options for business-to-business cargo movements.",
+        description: "Discuss your cargo, collection and delivery requirements with the team. Service availability, routes, load types and schedules can be confirmed when you request a quote.",
+        benefits: ["Transport requirements discussed upfront", "Collection and delivery details confirmed before booking", "Quote based on your specific load and route"],
         price: null,
-        cta: "Enquire about this service",
+        cta: "Enquire about road freight",
         featured: true,
-        image: { src: "assets/img/placeholder-service-2.svg", alt: "Placeholder image for Service Two", width: 1200, height: 900 },
+        image: { src: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85", alt: "Heavy goods truck travelling on a road", width: 1400, height: 1000 },
       },
       {
-        id: "service-three",
+        id: "long-distance",
+        icon: "arrow",
+        name: "Long-Distance Transport",
+        summary: "Plan longer-haul transport around your delivery requirements.",
+        description: "Share your origin, destination, cargo details and preferred timing. The team can review the route and confirm whether the movement can be accommodated.",
+        benefits: ["Route and timing considered together", "Cargo details reviewed before quoting", "Clear communication around the movement"],
+        price: null,
+        cta: "Enquire about long-distance transport",
+        featured: true,
+        image: { src: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85", alt: "Commercial truck on an open highway", width: 1400, height: 1000 },
+      },
+      {
+        id: "business-logistics",
         icon: "building",
-        name: "Service Three",
-        summary: "One sentence describing this service and who it is for.",
-        description:
-          "Describe this service in two or three sentences: what the customer gets, how it works and why it matters to them.",
-        benefits: ["Benefit one", "Benefit two", "Benefit three"],
+        name: "Business Logistics",
+        summary: "Transport planning for businesses with ongoing movement needs.",
+        description: "Talk through your regular or once-off transport requirements. Share the type of goods, frequency, routes and delivery expectations so the right arrangement can be discussed.",
+        benefits: ["Once-off and recurring requirements can be discussed", "Your delivery needs guide the enquiry", "A tailored quote can be requested"],
         price: null,
-        cta: "Enquire about this service",
+        cta: "Discuss your logistics needs",
         featured: true,
-        image: { src: "assets/img/placeholder-service-3.svg", alt: "Placeholder image for Service Three", width: 1200, height: 900 },
+        image: { src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85", alt: "Organised warehouse and logistics storage", width: 1400, height: 1000 },
       },
       {
-        id: "service-four",
-        icon: "bolt",
-        name: "Service Four",
-        summary: "One sentence describing this service and who it is for.",
-        description:
-          "Describe this service in two or three sentences: what the customer gets, how it works and why it matters to them.",
-        benefits: ["Benefit one", "Benefit two", "Benefit three"],
+        id: "dedicated-transport",
+        icon: "wrench",
+        name: "Dedicated Transport Solutions",
+        summary: "Discuss a transport arrangement shaped around your operation.",
+        description: "For businesses with specific transport requirements, provide the load information, route, frequency and service expectations. The team can assess the request and advise on the available options.",
+        benefits: ["Requirements-led planning", "Scope agreed before work begins", "Quote based on the requested arrangement"],
         price: null,
-        cta: "Enquire about this service",
-        featured: false, // featured items also appear on the Home page
-        image: { src: "assets/img/placeholder-service-4.svg", alt: "Placeholder image for Service Four", width: 1200, height: 900 },
+        cta: "Discuss a transport solution",
+        featured: false,
+        image: { src: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1400&q=85", alt: "Freight distribution and loading operation", width: 1400, height: 1000 },
       },
     ],
-    // Optional pricing table (Services page, section type "pricing"). Set tiers: [] to hide it.
-    // The prices below are placeholders: replace them or remove the tiers.
-    pricing: {
-      heading: "Pricing heading",
-      intro: "A short sentence explaining how your pricing works.",
-      tiers: [
-        { name: "Package One", price: "$00", unit: "per project", features: ["Feature one", "Feature two", "Feature three"], cta: "Choose this package", highlight: false },
-        { name: "Package Two", price: "$00", unit: "per project", features: ["Feature one", "Feature two", "Feature three"], cta: "Choose this package", highlight: true },
-        { name: "Package Three", price: "$00", unit: "per project", features: ["Feature one", "Feature two", "Feature three"], cta: "Choose this package", highlight: false },
-      ],
-    },
+    pricing: { heading: "Request a tailored quote", intro: "Pricing depends on the cargo, route, distance and service requirements. Send the details for a quote.", tiers: [] },
   },
 
-  /* ------------------------------------------------------------------ */
-  /* PAGES: SEO + ordered sections                                       */
-  /* Reorder, remove or duplicate sections freely. Each is {type,...}.   */
-  /* ------------------------------------------------------------------ */
   pages: {
     home: {
-      slug: "", // "" = site root
+      slug: "",
       seo: {
-        title: "Your main service and location",
-        description:
-          "Write a 120 to 160 character summary of your business for search results. Mention your main service and where you work.",
-        keywords: ["your main keyword", "your service and city"],
+        title: "Velocity Logistics Group | Transport Solutions",
+        description: "Explore transport and logistics support from Velocity Logistics Group. Share your cargo, route and delivery requirements to request a tailored quote.",
+        keywords: ["transport services", "road freight", "logistics solutions", "business transport"],
       },
       sections: [
         {
           type: "hero",
-          eyebrow: "Your industry or location",
-          headline: "Your main headline goes here.",
-          text: "A short paragraph under the headline that explains what your business does and who it helps.",
-          primaryCta: { label: "Get a quote", page: "contact", query: "?enquiry=quote" },
-          secondaryCta: { label: "View services", page: "services" },
-          highlights: ["Key benefit one", "Key benefit two", "Key benefit three"],
-          image: { src: "assets/img/placeholder-hero.svg", alt: "Placeholder for your main hero image", width: 1200, height: 960 },
+          eyebrow: "VELOCITY LOGISTICS GROUP",
+          headline: "Moving business forward.",
+          text: "Transport and logistics support shaped around your cargo, routes and delivery requirements.",
+          primaryCta: { label: "Request a quote", page: "contact", query: "?enquiry=quote" },
+          secondaryCta: { label: "Explore services", page: "services" },
+          highlights: ["Business-focused transport enquiries", "Clear communication from enquiry to delivery", "Quotes based on your requirements"],
+          image: { src: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1800&q=90", alt: "Modern heavy goods truck on a highway", width: 1800, height: 1300 },
         },
         {
           type: "intro",
-          eyebrow: "Who we are",
-          heading: "A short introduction to your business.",
+          eyebrow: "THE VELOCITY APPROACH",
+          heading: "Logistics that keeps your business moving.",
           paragraphs: [
-            "Use this space for two short paragraphs introducing your business: who you are, what you do and who you do it for.",
-            "Add a second paragraph with a specific detail that sets you apart, such as your approach, experience or promise to customers.",
+            "Every transport requirement is different. The cargo, route, timing and delivery expectations all matter when planning a movement.",
+            "Tell us what you need to move and where it needs to go. We will use those details to understand your enquiry and discuss the next steps.",
           ],
-          link: { label: "More about us", page: "about" },
-          image: { src: "assets/img/placeholder-intro.svg", alt: "Placeholder for an introduction image", width: 1200, height: 900 },
+          link: { label: "Get to know us", page: "about" },
+          image: { src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85", alt: "Warehouse logistics and freight handling", width: 1400, height: 1000 },
         },
         {
           type: "catalogue",
-          eyebrow: "What we offer",
-          heading: "Our services",
-          intro: "A short sentence introducing your services.",
+          eyebrow: "WHAT WE DO",
+          heading: "Transport services",
+          intro: "Start with the type of movement you need. We can discuss the details and confirm what is available.",
           featuredOnly: true,
-          link: { label: "See all services", page: "services" },
+          link: { label: "View all services", page: "services" },
         },
         {
           type: "features",
-          eyebrow: "Why choose us",
-          heading: "Why customers choose us",
+          eyebrow: "A BETTER WAY TO MOVE",
+          heading: "A practical approach to every load.",
+          intro: "The right transport arrangement starts with understanding the job properly.",
           items: [
-            { icon: "check", title: "Reason one", text: "Explain this reason in one or two short sentences." },
-            { icon: "user", title: "Reason two", text: "Explain this reason in one or two short sentences." },
-            { icon: "clock", title: "Reason three", text: "Explain this reason in one or two short sentences." },
-            { icon: "shield", title: "Reason four", text: "Explain this reason in one or two short sentences." },
-          ],
-        },
-        {
-          type: "stats",
-          // Placeholders: replace with real, verifiable figures or remove this section.
-          items: [
-            { value: "00", label: "Statistic one (replace)" },
-            { value: "00", label: "Statistic two (replace)" },
-            { value: "00%", label: "Statistic three (replace)" },
-          ],
-          sample: true,
-        },
-        {
-          type: "testimonials",
-          eyebrow: "Client feedback",
-          heading: "What customers say",
-          sample: true, // set false once these are real testimonials (with permission)
-          items: [
-            { quote: "Replace this with a genuine customer testimonial, used with their permission.", name: "Customer name", role: "Role or location" },
-            { quote: "Add a second genuine testimonial here, or delete this entry.", name: "Customer name", role: "Role or location" },
+            { icon: "check", title: "Requirements first", text: "Cargo, route and delivery expectations are considered before a quote is prepared." },
+            { icon: "user", title: "Direct communication", text: "Share the details of your movement and discuss the requirements with the team." },
+            { icon: "clock", title: "Planning matters", text: "Collection and delivery expectations are part of the conversation from the start." },
+            { icon: "shield", title: "Clarity at every step", text: "Confirm the scope and arrangements before proceeding with a transport request." },
           ],
         },
         {
           type: "cta",
-          heading: "A closing call to action.",
-          text: "One sentence inviting visitors to get in touch.",
-          primaryCta: { label: "Get a quote", page: "contact", query: "?enquiry=quote" },
-          secondaryCta: { label: "Call us", phone: true },
+          heading: "Have cargo that needs to move?",
+          text: "Send your route, load details and preferred timing to start a transport enquiry.",
+          primaryCta: { label: "Request a quote", page: "contact", query: "?enquiry=quote" },
+          secondaryCta: { label: "View services", page: "services" },
         },
       ],
     },
@@ -318,67 +226,47 @@ module.exports = {
     about: {
       slug: "about",
       seo: {
-        title: "About us",
-        description:
-          "Write a 120 to 160 character summary of your About page: who you are, your story and what makes your business different.",
-        keywords: ["about your business"],
+        title: "About Velocity Logistics Group",
+        description: "Learn about Velocity Logistics Group and its approach to business transport enquiries, logistics planning and moving goods.",
+        keywords: ["about Velocity Logistics", "logistics group", "transport company"],
       },
       sections: [
         {
           type: "pageHeader",
-          eyebrow: "About us",
-          heading: "A headline about your business.",
-          text: "A short sentence about who you are and how you work.",
+          eyebrow: "ABOUT VELOCITY",
+          heading: "Built around the movement of business.",
+          text: "A transport and logistics partner should understand the requirements behind every delivery.",
         },
         {
           type: "story",
-          heading: "Our story",
+          heading: "A clear approach to transport.",
           paragraphs: [
-            "Tell the story of your business: who started it, why, and how it has grown. Specific, true detail is more persuasive than general claims.",
-            "Add a second paragraph about your approach or what you stand for.",
+            "Velocity Logistics Group is presented as a transport and logistics business focused on helping customers organise the movement of goods.",
+            "We are keeping this introduction focused on the service approach rather than adding unconfirmed company history, fleet details or experience claims. The business profile can be expanded with verified details before launch.",
           ],
-          image: { src: "assets/img/placeholder-story.svg", alt: "Placeholder for a story image", width: 1200, height: 900 },
+          image: { src: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85", alt: "Freight truck travelling along a road", width: 1400, height: 1000 },
         },
         {
           type: "missionVision",
-          mission: { heading: "Our mission", text: "One or two sentences describing what your business is here to do." },
-          vision: { heading: "Our vision", text: "One or two sentences describing where your business is heading." },
+          mission: { heading: "Our mission", text: "Understand each customer's transport requirements and work towards a clear, practical solution." },
+          vision: { heading: "Our vision", text: "Build long-term business relationships through dependable communication and well-planned transport." },
         },
         {
           type: "values",
-          eyebrow: "Values",
-          heading: "What we stand for",
+          eyebrow: "OUR PRINCIPLES",
+          heading: "The standards behind every enquiry.",
           items: [
-            { title: "Value one", text: "Describe this value in one short sentence." },
-            { title: "Value two", text: "Describe this value in one short sentence." },
-            { title: "Value three", text: "Describe this value in one short sentence." },
-            { title: "Value four", text: "Describe this value in one short sentence." },
+            { title: "Clarity", text: "Set out the load, route, timing and scope before confirming a job." },
+            { title: "Communication", text: "Keep the details of each transport request clear and understood." },
+            { title: "Planning", text: "Consider the practical requirements behind every movement." },
+            { title: "Accountability", text: "Be clear about what has been discussed and agreed." },
           ],
-        },
-        {
-          type: "differentiators",
-          eyebrow: "What sets us apart",
-          heading: "Different where it matters",
-          items: [
-            { title: "Difference one", text: "Explain what makes your business different in one or two sentences." },
-            { title: "Difference two", text: "Explain what makes your business different in one or two sentences." },
-            { title: "Difference three", text: "Explain what makes your business different in one or two sentences." },
-          ],
-        },
-        {
-          type: "team",
-          optional: true,
-          eyebrow: "Our team",
-          heading: "The people behind the business",
-          // Add real people. With members: [] this section is hidden automatically.
-          members: [],
-          // { name: "Full name", role: "Role", bio: "One or two sentences.", image: { src: "assets/img/team-1.jpg", alt: "Full name" } }
         },
         {
           type: "cta",
-          heading: "Let's talk about your project.",
-          text: "One sentence inviting visitors to get in touch.",
-          primaryCta: { label: "Contact us", page: "contact" },
+          heading: "Let's discuss your transport requirements.",
+          text: "Tell us what you need moved and where it needs to go.",
+          primaryCta: { label: "Contact Velocity", page: "contact" },
         },
       ],
     },
@@ -386,50 +274,48 @@ module.exports = {
     services: {
       slug: "services",
       seo: {
-        title: "Services",
-        description:
-          "Write a 120 to 160 character summary of your Services page that names your main services and your location.",
-        keywords: ["your services"],
+        title: "Transport Services | Velocity Logistics Group",
+        description: "Review road freight, long-distance transport and business logistics enquiry options from Velocity Logistics Group.",
+        keywords: ["road freight services", "long-distance transport", "business logistics"],
       },
       sections: [
         {
           type: "pageHeader",
-          eyebrow: "Services",
-          heading: "What we can do for you.",
-          text: "A short sentence introducing your services and how customers can get started.",
+          eyebrow: "OUR SERVICES",
+          heading: "The right transport starts with the details.",
+          text: "Explore the types of transport enquiries you can discuss with Velocity Logistics Group.",
         },
         { type: "catalogueDetail" },
         {
           type: "process",
-          eyebrow: "How it works",
-          heading: "From first contact to finished work",
-          intro: "A short sentence explaining your process.",
+          eyebrow: "HOW TO GET STARTED",
+          heading: "A straightforward enquiry process.",
+          intro: "Give the team the information needed to understand your transport request.",
           items: [
-            { title: "Step one", text: "Describe the first step of working with you." },
-            { title: "Step two", text: "Describe the second step of working with you." },
-            { title: "Step three", text: "Describe the third step of working with you." },
-            { title: "Step four", text: "Describe the final step of working with you." },
+            { title: "Share your requirements", text: "Tell us what needs to move, including the type of cargo and any handling considerations." },
+            { title: "Provide the route", text: "Include the collection point, destination and preferred timing." },
+            { title: "Review the details", text: "The request can be assessed and any missing information clarified." },
+            { title: "Confirm the arrangement", text: "Proceed once the service scope, quote and arrangements have been agreed." },
           ],
         },
         { type: "pricing" },
         {
           type: "faq",
-          eyebrow: "Questions",
-          heading: "Common questions",
-          sample: true, // replace with real answers, then set false
+          eyebrow: "BEFORE YOU ENQUIRE",
+          heading: "Common transport questions.",
+          sample: false,
           items: [
-            { q: "Question one goes here?", a: "Write a clear, honest answer to this question in one or two sentences." },
-            { q: "Question two goes here?", a: "Write a clear, honest answer to this question in one or two sentences." },
-            { q: "Question three goes here?", a: "Write a clear, honest answer to this question in one or two sentences." },
-            { q: "Question four goes here?", a: "Write a clear, honest answer to this question in one or two sentences." },
-            { q: "Question five goes here?", a: "Write a clear, honest answer to this question in one or two sentences." },
+            { q: "What information should I include in a quote request?", a: "Include the cargo type, approximate dimensions or weight, collection and delivery locations, and preferred dates." },
+            { q: "Can I enquire about regular transport?", a: "Yes. Include how often the transport is needed, the route and any recurring requirements so the request can be assessed." },
+            { q: "Are prices listed online?", a: "No fixed prices are listed. A quote should be based on the cargo, route, distance and requested service." },
+            { q: "How do I get started?", a: "Use the contact form to send your requirements and the team can follow up about the enquiry." },
           ],
         },
         {
           type: "cta",
-          heading: "Not sure what you need?",
-          text: "Describe what you are looking for and we'll recommend the right option.",
-          primaryCta: { label: "Ask for advice", page: "contact", query: "?enquiry=quote" },
+          heading: "Need a transport quote?",
+          text: "Send through the details of your load and route.",
+          primaryCta: { label: "Request a quote", page: "contact", query: "?enquiry=quote" },
         },
       ],
     },
@@ -437,17 +323,16 @@ module.exports = {
     contact: {
       slug: "contact",
       seo: {
-        title: "Contact us",
-        description:
-          "Write a 120 to 160 character summary of your Contact page that invites visitors to request a quote or ask a question.",
-        keywords: ["contact your business"],
+        title: "Contact Velocity Logistics Group",
+        description: "Contact Velocity Logistics Group with your cargo details, collection and delivery locations, and transport requirements.",
+        keywords: ["contact Velocity Logistics", "transport quote", "logistics enquiry"],
       },
       sections: [
         {
           type: "pageHeader",
-          eyebrow: "Contact",
-          heading: "Get in touch.",
-          text: "Send an enquiry using the form, or reach us directly using the details below.",
+          eyebrow: "CONTACT",
+          heading: "Let's get your enquiry moving.",
+          text: "Share the cargo, route and timing details so your transport request can be reviewed.",
         },
         { type: "contactMain" },
       ],
