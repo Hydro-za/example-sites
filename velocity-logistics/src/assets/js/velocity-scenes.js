@@ -69,29 +69,108 @@ if (canvas && section) {
 
     // Repeating roadside reflectors and low guard rails make the road read as a real route.
     const roadside = [];
-    const postMat = mat(0x8998a8, .55, .28);
-    const reflectorMat = new THREE.MeshBasicMaterial({ color: 0xffd39a });
+    const postMat = mat(0xaebdca, .48, .25);
+    const reflectorMat = new THREE.MeshBasicMaterial({ color: 0xffd58a });
+    const railMat = mat(0x71869b, .42, .42);
+    const roadsideProps = [];
     for (let z = -150; z < 72; z += 18) {
       for (const side of [-1, 1]) {
         const post = new THREE.Group();
         post.position.set(side * 9.4, 0, z);
-        const stem = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.15, .12), postMat);
-        stem.position.y = .57;
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(.14, 1.35, .14), postMat);
+        stem.position.y = .67;
         stem.castShadow = true;
         post.add(stem);
-        const reflector = new THREE.Mesh(new THREE.BoxGeometry(.14, .22, .055), reflectorMat);
-        reflector.position.set(-side * .01, .9, -.075);
+        const reflector = new THREE.Mesh(new THREE.BoxGeometry(.2, .28, .07), reflectorMat);
+        reflector.position.set(-side * .01, 1.05, -.09);
         post.add(reflector);
         scene.add(post);
         roadside.push(post);
       }
     }
-    const railMat = mat(0x596a7d, .5, .45);
-    for (const side of [-1, 1]) {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(.14, .16, 220), railMat);
-      rail.position.set(side * 9.35, .68, -42);
-      rail.castShadow = true;
-      scene.add(rail);
+    // Give the road a readable horizon: trees, hedges, light poles, signs and distant depots.
+    const trunkMat = mat(0x66513e, .95);
+    const leafMats = [mat(0x315c4d, .95), mat(0x47765b, .95), mat(0x26483f, .95)];
+    const foliage = [];
+    const lampMat = mat(0x9aa9b8, .42, .35);
+    const signFace = mat(0x174b9d, .5, .12);
+    for (let z = -138; z <= 60; z += 22) {
+      for (const side of [-1, 1]) {
+        const group = new THREE.Group();
+        group.position.set(side * (13.5 + (Math.abs(z / 22) % 3) * 1.7), 0, z);
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, 2.5, 8), trunkMat);
+        trunk.position.y = 1.25;
+        trunk.castShadow = true;
+        group.add(trunk);
+        for (let tier = 0; tier < 3; tier++) {
+          const crown = new THREE.Mesh(new THREE.ConeGeometry(1.15 - tier * .19, 1.8, 9), leafMats[(tier + (side > 0 ? 1 : 0)) % leafMats.length]);
+          crown.position.set(0, 2.7 + tier * .78, 0);
+          crown.castShadow = true;
+          group.add(crown);
+        }
+        const hedge = new THREE.Mesh(new THREE.SphereGeometry(1.05, 10, 8), leafMats[1]);
+        hedge.scale.set(1.55, .48, .8);
+        hedge.position.set(-side * 1.3, .65, 1.4);
+        group.add(hedge);
+        scene.add(group);
+        foliage.push(group);
+      }
+    }
+    const lamps = [];
+    for (let z = -132; z <= 60; z += 48) {
+      for (const side of [-1, 1]) {
+        const lamp = new THREE.Group();
+        lamp.position.set(side * 12.1, 0, z);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(.07, .1, 7.2, 10), lampMat);
+        pole.position.y = 3.6;
+        lamp.add(pole);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(1.35, .09, .12), lampMat);
+        arm.position.set(-side * .58, 7.05, 0);
+        lamp.add(arm);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(.42, .16, .32), mat(0xe7f0ff, .3, .15));
+        head.position.set(-side * 1.1, 6.98, 0);
+        lamp.add(head);
+        scene.add(lamp);
+        lamps.push(lamp);
+      }
+    }
+    const roadSigns = [];
+    for (const z of [-96, -12, 72]) {
+      for (const side of [-1, 1]) {
+        const signGroup = new THREE.Group();
+        signGroup.position.set(side * 11.7, 0, z);
+        const post = new THREE.Mesh(new THREE.BoxGeometry(.13, 3.3, .13), lampMat);
+        post.position.y = 1.65;
+        signGroup.add(post);
+        const face = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.25, 2.7), signFace);
+        face.position.set(0, 3.15, 0);
+        signGroup.add(face);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(.18, .1, 2.3), mat(0xf4f7fb, .5));
+        stripe.position.set(.02, 3.2, 0);
+        signGroup.add(stripe);
+        scene.add(signGroup);
+        roadSigns.push(signGroup);
+      }
+    }
+    const depots = [];
+    for (const z of [-110, -35, 40]) {
+      for (const side of [-1, 1]) {
+        const depot = new THREE.Group();
+        depot.position.set(side * 24, 0, z);
+        const building = new THREE.Mesh(new THREE.BoxGeometry(10, 6.5, 15), mat(0x526477, .9));
+        building.position.y = 3.25;
+        depot.add(building);
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(10.6, .45, 15.6), mat(0x25394f, .7, .15));
+        roof.position.y = 6.7;
+        depot.add(roof);
+        for (let bay = -1; bay <= 1; bay++) {
+          const door = new THREE.Mesh(new THREE.BoxGeometry(.08, 3.4, 2.25), mat(0x192b3e, .8));
+          door.position.set(5.05, 2.05, bay * 4.2);
+          depot.add(door);
+        }
+        scene.add(depot);
+        depots.push(depot);
+      }
     }
 
     const truck = new THREE.Group();
@@ -281,10 +360,11 @@ if (canvas && section) {
     const clamp = v => Math.max(0, Math.min(1, v));
     const smooth = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
     const lerp = (a, b, t) => a + (b - a) * t;
-    let target = 0, current = 0, raf = 0;
+    let target = 0, current = 0, raf = 0, elapsed = 0, lastFrame = 0;
     const reducedMotion = reduced;
     const mobile = () => innerWidth < 760;
     const roadTravel = 48;
+    const cruiseSpeed = 2.15;
 
     function getProgress() {
       const rect = section.getBoundingClientRect();
@@ -302,31 +382,52 @@ if (canvas && section) {
     observer.observe(canvas);
     resize();
 
-    function draw(p) {
-      const arrive = smooth(0, .13, p);
+    function draw(p, time = 0) {
       const orbit = smooth(.12, .82, p);
       const transition = smooth(.78, 1, p);
       const heading = Math.PI / 2;
-      const travel = p * roadTravel;
+      // Scroll controls the camera story; a steady cruise continues even when scrolling stops.
+      const travel = p * roadTravel + time * cruiseSpeed;
       truck.position.set(0, 0, -travel);
       truck.rotation.y = heading + Math.sin(orbit * Math.PI * 2) * .018;
       truck.position.y = Math.sin(p * Math.PI * 5) * .012;
       // Axles run across local Z, so the wheels must rotate around Z to roll forward.\n      const wheelSpin = -travel / .72;\n      wheels.forEach(w => { w.rotation.z = wheelSpin; });
 
       // Road paint and roadside reflectors slide towards camera as the truck advances.
+      road.position.z = -travel - 42;
+      ground.position.z = -travel - 35;
+      scene.children.forEach(child => {
+        if (child.userData.followsRoad) child.position.z = -travel + child.userData.offset;
+      });
       for (let i = 0; i < dashes.length; i++) {
         const base = -158 + i * 12;
-        dashes[i].position.z = ((base + travel * 1.15 + 158) % 238) - 158;
+        dashes[i].position.z = -travel + ((base + travel + 158) % 238) - 158;
       }
       roadside.forEach((post, i) => {
         const base = -150 + Math.floor(i / 2) * 18;
-        post.position.z = ((base + travel * 1.1 + 150) % 222) - 150;
+        post.position.z = -travel + ((base + travel + 150) % 222) - 150;
+      });
+      foliage.forEach((item, i) => {
+        const base = -138 + Math.floor(i / 2) * 22;
+        item.position.z = -travel + ((base + travel + 138) % 198) - 138;
+      });
+      lamps.forEach((item, i) => {
+        const base = -132 + Math.floor(i / 2) * 48;
+        item.position.z = -travel + ((base + travel + 132) % 192) - 132;
+      });
+      roadSigns.forEach((item, i) => {
+        const base = [-96, -12, 72][Math.floor(i / 2)];
+        item.position.z = -travel + ((base + travel + 96) % 168) - 96;
+      });
+      depots.forEach((item, i) => {
+        const base = [-110, -35, 40][Math.floor(i / 2)];
+        item.position.z = -travel + ((base + travel + 110) % 150) - 110;
       });
 
       // Finish squarely in front of the cab and hold that composed hero angle.
       const angle = lerp(-1.02, Math.PI, orbit);
-      const radius = lerp(19.5, 12.5, transition);
-      const y = (mobile() ? 8.8 : 7.2) + Math.sin(orbit * Math.PI) * 1.7 - transition * 1.2;
+      const radius = lerp(21, 19, transition);
+      const y = (mobile() ? 9.8 : 8.2) + Math.sin(orbit * Math.PI) * 1.7 - transition * .5;
       camera.position.set(
         truck.position.x + Math.sin(angle) * radius,
         y,
@@ -334,7 +435,7 @@ if (canvas && section) {
       );
       const lookAhead = -travel - transition * 3.8;
       camera.lookAt(0, 2.15 - transition * .15, lookAhead);
-      camera.fov = lerp(34, 30, transition);
+      camera.fov = lerp(39, 42, transition);
       camera.updateProjectionMatrix();
 
       const reveal = smooth(.84, .985, p);
@@ -348,12 +449,17 @@ if (canvas && section) {
       renderer.render(scene, camera);
     }
 
-    function frame() {
+    function frame(now = performance.now()) {
       raf = 0;
-      if (!reducedMotion) target = getProgress();
+      if (!reducedMotion) {
+        target = getProgress();
+        if (lastFrame) elapsed += Math.min((now - lastFrame) / 1000, .05);
+        lastFrame = now;
+      }
       current = reducedMotion ? 1 : lerp(current, target, .115);
-      draw(current);
-      if (!reducedMotion && Math.abs(target - current) > .00045) raf = requestAnimationFrame(frame);
+      draw(current, reducedMotion ? 0 : elapsed);
+      // Keep the truck, wheels and passing roadside scenery in motion continuously.
+      if (!reducedMotion) raf = requestAnimationFrame(frame);
     }
     function request() { if (!raf) raf = requestAnimationFrame(frame); }
     if (reducedMotion) {
