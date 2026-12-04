@@ -504,3 +504,31 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
  .cinematic-hero__shade{background:linear-gradient(90deg,rgba(4,13,26,.94),rgba(4,13,26,.56) 75%),linear-gradient(0deg,rgba(4,13,26,.8),transparent 55%)}
 }
 @media(prefers-reduced-motion:reduce){.cinematic-hero__stage #velocity-road-scene{opacity:.9}}
+
+/* Scroll-led cinematic opening: the scene pins while the camera circles the truck. */
+.cinematic-hero{height:280vh!important;min-height:280vh!important;display:block!important;position:relative!important;padding:0!important;overflow:visible!important;background:#09182b}
+.cinematic-hero__stage{position:sticky!important;top:0!important;height:100svh!important;min-height:540px!important;width:100%;overflow:hidden;background:radial-gradient(ellipse at 72% 52%,#193456 0%,#0b1b30 54%,#071321 100%)}
+.cinematic-hero__stage #velocity-road-scene{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:calc(1 - var(--scene-exit,0)*.9)}
+.cinematic-hero__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,12,24,.72),rgba(4,12,24,.06) 75%),linear-gradient(0deg,rgba(4,12,24,.52),transparent 35%);z-index:1}
+.cinematic-hero__content{position:absolute!important;inset:0;z-index:2;display:flex;align-items:center;pointer-events:none;opacity:var(--copy-reveal,0);transform:translateY(calc((1 - var(--copy-reveal,0))*22px));transition:none}
+.cinematic-hero__content .hero__copy{pointer-events:auto;max-width:610px}
+.cinematic-hero__scroll{position:absolute;z-index:3;bottom:70px;left:50%;transform:translateX(-50%);color:#fff;opacity:calc(1 - var(--copy-reveal,0));transition:none}
+.cinematic-hero__scroll i{display:block;width:1px;height:38px;background:#9bc2ff;margin:12px auto 0;transform-origin:top;animation:velocityScrollPulse 1.5s ease-in-out infinite}
+@keyframes velocityScrollPulse{0%,100%{transform:scaleY(.45);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+.cinematic-hero .hero__bottomline{position:absolute;z-index:3;bottom:22px;left:0;right:0;opacity:var(--copy-reveal,0)}
+.cinematic-hero.scene-complete .cinematic-hero__stage{box-shadow:0 22px 80px rgba(0,0,0,.18)}
+@media(max-width:760px){
+ .cinematic-hero{height:245vh!important;min-height:245vh!important}
+ .cinematic-hero__stage{min-height:100svh!important}
+ .cinematic-hero__content{align-items:flex-end;padding-bottom:110px}
+ .cinematic-hero__content .hero__copy{max-width:100%}
+ .cinematic-hero__scroll{bottom:58px}
+ .cinematic-hero .hero__bottomline{display:none}
+ .cinematic-hero__shade{background:linear-gradient(0deg,rgba(4,12,24,.92),rgba(4,12,24,.06) 78%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinematic-hero{height:auto!important;min-height:100svh!important}
+ .cinematic-hero__stage{position:absolute!important;height:100%!important}
+ .cinematic-hero__content{opacity:1!important;transform:none!important}
+ .cinematic-hero__scroll{display:none}
+}
