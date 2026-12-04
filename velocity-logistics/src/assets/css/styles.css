@@ -532,3 +532,43 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
  .cinematic-hero__content{opacity:1!important;transform:none!important}
  .cinematic-hero__scroll{display:none}
 }
+
+
+/* Road-sequence refinement: steady pinned camera, clearer brand and a seamless hand-off. */
+.cinematic-hero__stage{
+  background:linear-gradient(180deg,#071321 0%,#0b1b30 58%,#111d2a 100%)!important;
+  isolation:isolate;
+}
+.cinematic-hero__stage #velocity-road-scene{
+  opacity:1;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+}
+.cinematic-hero__shade{
+  background:
+    linear-gradient(90deg,rgba(4,12,24,.78),rgba(4,12,24,.18) 62%,rgba(4,12,24,.05)),
+    linear-gradient(0deg,rgba(4,12,24,.56),transparent 42%)!important;
+  transition:background .2s linear;
+}
+.cinematic-hero__content{
+  will-change:opacity,transform;
+}
+.cinematic-hero.scene-complete .cinematic-hero__shade{
+  background:linear-gradient(90deg,rgba(4,12,24,.88),rgba(4,12,24,.24) 72%),linear-gradient(0deg,rgba(4,12,24,.8),transparent 58%)!important;
+}
+.scene-story{
+  position:relative;
+  isolation:isolate;
+  background:#111a25!important;
+  color:#f5f7fa;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.scene-story__content{position:relative;z-index:2}
+@media(max-width:760px){
+  .cinematic-hero__shade{
+    background:linear-gradient(0deg,rgba(4,12,24,.9),rgba(4,12,24,.12) 76%)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic-hero__stage #velocity-road-scene{transform:none!important;opacity:.92!important}
+}
