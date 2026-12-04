@@ -102,19 +102,19 @@ const reveal = ' data-reveal';
 const R = {};
 
 R.hero = (s, from) => `
-<section class="hero hero--velocity cinematic-hero" id="top">
- <div class="cinematic-hero__stage" aria-hidden="true">
+<section class="hero hero--velocity cinematic-hero" id="top" aria-label="Velocity Logistics introduction">
+ <div class="cinematic-hero__stage">
   <canvas id="velocity-road-scene" aria-hidden="true"></canvas>
-  <div class="cinematic-hero__shade"></div>
+  <div class="cinematic-hero__shade" aria-hidden="true"></div>
+  <div class="hero__grid container cinematic-hero__content"><div class="hero__copy">
+   <p class="hero__eyebrow"><span class="hero__eyebrow-line"></span>${esc(s.eyebrow || biz.name)}</p>
+   <h1>${esc(s.headline)}</h1><p class="hero__text">${esc(s.text)}</p>
+   <div class="btn-row">${btn(from,s.primaryCta)}${btn(from,s.secondaryCta,"ghost")}</div>
+   <div class="hero__trust"><span class="hero__trust-mark">01</span><span>Transport requirements.<br><strong>Handled with clarity.</strong></span></div>
+  </div></div>
+  <div class="cinematic-hero__scroll"><span>SCROLL TO EXPLORE</span><i></i></div>
+  <div class="hero__bottomline container"><span>BUILT AROUND YOUR ROUTE</span><span>VELOCITY LOGISTICS GROUP</span></div>
  </div>
- <div class="hero__grid container cinematic-hero__content"><div class="hero__copy">
-  <p class="hero__eyebrow"><span class="hero__eyebrow-line"></span>${esc(s.eyebrow || biz.name)}</p>
-  <h1>${esc(s.headline)}</h1><p class="hero__text">${esc(s.text)}</p>
-  <div class="btn-row">${btn(from,s.primaryCta)}${btn(from,s.secondaryCta,"ghost")}</div>
-  <div class="hero__trust"><span class="hero__trust-mark">01</span><span>Transport requirements.<br><strong>Handled with clarity.</strong></span></div>
- </div></div>
- <div class="cinematic-hero__scroll"><span>SCROLL TO EXPLORE</span><i></i></div>
- <div class="hero__bottomline container"><span>BUILT AROUND YOUR ROUTE</span><span>VELOCITY LOGISTICS GROUP</span></div>
 </section>`;
 R.sceneStory = (s) => `
 <section class="scene-story" id="logistics-scene">
