@@ -153,9 +153,9 @@ R.hero = (s, from) => `
             <path d="M452 166 452 283" stroke="#8ea8c7" stroke-width="2" opacity=".5"/>
             <path d="M480 162 480 279" stroke="#8ea8c7" stroke-width="2" opacity=".5"/>
             <path d="M116 340 333 276 333 300 116 365Z" fill="#d6e2f0"/>
-            <g class="truck-wheel" transform="translate(230 333)"><ellipse rx="48" ry="62" fill="#0a111d"/><ellipse rx="34" ry="46" fill="url(#wheel)"/><ellipse rx="17" ry="24" fill="#8fa1b7"/><ellipse rx="7" ry="10" fill="#e4edf8"/></g>
-            <g class="truck-wheel" transform="translate(476 304)"><ellipse rx="43" ry="57" fill="#0a111d"/><ellipse rx="30" ry="42" fill="url(#wheel)"/><ellipse rx="15" ry="21" fill="#8fa1b7"/><ellipse rx="6" ry="9" fill="#e4edf8"/></g>
-            <g class="truck-wheel" transform="translate(693 390)"><ellipse rx="43" ry="57" fill="#0a111d"/><ellipse rx="30" ry="42" fill="url(#wheel)"/><ellipse rx="15" ry="21" fill="#8fa1b7"/><ellipse rx="6" ry="9" fill="#e4edf8"/></g>
+            <g class="truck-wheel" transform="translate(230 333)"><ellipse rx="48" ry="62" fill="#0a111d"/><ellipse rx="34" ry="46" fill="url(#wheel)"/><ellipse rx="22" ry="31" fill="none" stroke="#71849d" stroke-width="3"/><g class="wheel-spokes" stroke="#d5e2f2" stroke-width="4" stroke-linecap="round"><path d="M0 -27V-14M0 14V27M-19 -19 -10 -10M10 10 19 19M-27 0H-14M14 0H27M-19 19 -10 10M10 -10 19 -19"/></g><ellipse rx="9" ry="12" fill="#e4edf8"/></g>
+            <g class="truck-wheel" transform="translate(476 304)"><ellipse rx="43" ry="57" fill="#0a111d"/><ellipse rx="30" ry="42" fill="url(#wheel)"/><ellipse rx="20" ry="28" fill="none" stroke="#71849d" stroke-width="3"/><g class="wheel-spokes" stroke="#d5e2f2" stroke-width="4" stroke-linecap="round"><path d="M0 -24V-12M0 12V24M-17 -17 -9 -9M9 9 17 17M-24 0H-12M12 0H24M-17 17 -9 9M9 -9 17 -17"/></g><ellipse rx="8" ry="11" fill="#e4edf8"/></g>
+            <g class="truck-wheel" transform="translate(693 390)"><ellipse rx="43" ry="57" fill="#0a111d"/><ellipse rx="30" ry="42" fill="url(#wheel)"/><ellipse rx="20" ry="28" fill="none" stroke="#71849d" stroke-width="3"/><g class="wheel-spokes" stroke="#d5e2f2" stroke-width="4" stroke-linecap="round"><path d="M0 -24V-12M0 12V24M-17 -17 -9 -9M9 9 17 17M-24 0H-12M12 0H24M-17 17 -9 9M9 -9 17 -17"/></g><ellipse rx="8" ry="11" fill="#e4edf8"/></g>
             <path d="M185 270 305 255" stroke="#fff" stroke-width="5" opacity=".7"/>
             <path d="M562 252 621 245" stroke="#a9cbf6" stroke-width="4"/>
           </g>
