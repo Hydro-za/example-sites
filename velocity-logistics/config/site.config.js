@@ -183,6 +183,12 @@ module.exports = {
           image: { src: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1800&q=90", alt: "Modern heavy goods truck on a highway", width: 1800, height: 1300 },
         },
         {
+          type: "sceneStory",
+          eyebrow: "BEYOND THE ROAD",
+          heading: "Every movement connects to a bigger picture.",
+          text: "From the journey on the road to the activity at the yard, logistics is about keeping every part of a movement connected.",
+        },
+        {
           type: "intro",
           eyebrow: "THE VELOCITY APPROACH",
           heading: "Logistics that keeps your business moving.",
