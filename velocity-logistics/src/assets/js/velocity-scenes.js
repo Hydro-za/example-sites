@@ -127,23 +127,83 @@ if (canvas && section) {
     box(truck, chrome, [.32, .22, 1.9], [4, .78, 0]);
     box(truck, mat(0x1b2838, .7), [1.25, .48, .62], [2.35, .95, 0]);
 
+    // Refined modern tractor cab: roof cap, aerodynamic visor, side steps and mirrors.
+    box(truck, blue, [1.95, .22, 2.56], [4.55, 3.86, 0]);
+    box(truck, darkBlue, [1.35, .13, 2.58], [5.02, 3.97, 0]);
+    box(truck, white, [.5, .13, 2.62], [5.65, 1.5, 0]);
+    for (const side of [-1, 1]) {
+      box(truck, chrome, [1.05, .13, .16], [4.2, 1.04, side * 1.42]);
+      box(truck, darkBlue, [.16, .62, .16], [4.05, 1.35, side * 1.42]);
+      box(truck, chrome, [.12, .12, .12], [5.45, 3.05, side * 1.55]);
+      const mirrorArm = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .52, 8), chrome);
+      mirrorArm.rotation.z = Math.PI / 2;
+      mirrorArm.position.set(5.55, 2.94, side * 1.52);
+      truck.add(mirrorArm);
+      box(truck, darkBlue, [.2, .38, .12], [5.78, 2.98, side * 1.68]);
+      box(truck, mat(0x17283d, .5), [.08, .12, .48], [3.7, 2.5, side * 1.39]);
+      box(truck, mat(0xdce8f4, .35), [.12, .12, .42], [5.95, 1.55, side * 1.42]);
+    }
+    // Trailer seams, lower reflective tape and chassis details.
+    for (let x = -5.55; x <= 2.75; x += 1.05) {
+      box(truck, mat(0xd7e0ea, .65), [.025, 3.08, .025], [x, 2.55, 1.374]);
+      box(truck, mat(0xd7e0ea, .65), [.025, 3.08, .025], [x, 2.55, -1.374]);
+    }
+    for (const side of [-1, 1]) {
+      box(truck, mat(0xf0c65b, .4), [8.5, .09, .035], [-1.45, 1.35, side * 1.39]);
+      box(truck, darkBlue, [8.2, .18, .16], [-1.45, .82, side * 1.3]);
+      for (const x of [-5.1, -3.9, -2.7, -1.5, -.3, .9, 2.1]) {
+        box(truck, chrome, [.035, .32, .035], [x, .91, side * 1.4]);
+      }
+    }
+    // Exhaust stack behind the cab and rear mud flaps.
+    for (const side of [-1, 1]) {
+      const stack = new THREE.Mesh(new THREE.CylinderGeometry(.085, .11, 1.15, 12), chrome);
+      stack.position.set(3.15, 2.2, side * 1.12);
+      truck.add(stack);
+      box(truck, darkBlue, [.22, .48, .08], [-5.5, .78, side * 1.45]);
+    }
+
     const wheels = [];
+    const treadMat = mat(0x080d13, .98);
+    const boltMat = mat(0xd8e0e8, .3, .8);
     for (const x of [-4.65, -2.45, 2.15, 5.05]) {
-      for (const z of [-1.43, 1.43]) {
-        const wheel = new THREE.Group();
-        wheel.position.set(x, .79, z);
-        truck.add(wheel);
-        const tyre = new THREE.Mesh(new THREE.CylinderGeometry(.73, .73, .34, 32), rubber);
-        tyre.rotation.x = Math.PI / 2;
-        tyre.castShadow = true;
-        wheel.add(tyre);
-        const rim = new THREE.Mesh(new THREE.CylinderGeometry(.39, .39, .355, 24), hub);
-        rim.rotation.x = Math.PI / 2;
-        wheel.add(rim);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .37, 20), chrome);
-        cap.rotation.x = Math.PI / 2;
-        wheel.add(cap);
-        wheels.push(wheel);
+      for (const side of [-1, 1]) {
+        const tyreOffsets = x === 5.05 ? [side * 1.43] : [side * 1.18, side * 1.52];
+        for (const z of tyreOffsets) {
+          const wheel = new THREE.Group();
+          wheel.position.set(x, .79, z);
+          truck.add(wheel);
+          const tyre = new THREE.Mesh(new THREE.CylinderGeometry(.72, .72, .29, 48), rubber);
+          tyre.rotation.x = Math.PI / 2;
+          tyre.castShadow = true;
+          tyre.receiveShadow = true;
+          wheel.add(tyre);
+          // Fine circumferential shoulder grooves and a raised sidewall ring.
+          for (const radius of [.61, .68]) {
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, .018, 6, 48), treadMat);
+            ring.position.z = side * .145;
+            wheel.add(ring);
+          }
+          const rim = new THREE.Mesh(new THREE.CylinderGeometry(.405, .405, .075, 32), hub);
+          rim.rotation.x = Math.PI / 2;
+          rim.position.z = side * .17;
+          wheel.add(rim);
+          const inset = new THREE.Mesh(new THREE.CylinderGeometry(.29, .29, .082, 32), darkBlue);
+          inset.rotation.x = Math.PI / 2;
+          inset.position.z = side * .19;
+          wheel.add(inset);
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .09, 24), chrome);
+          cap.rotation.x = Math.PI / 2;
+          cap.position.z = side * .205;
+          wheel.add(cap);
+          for (let bolt = 0; bolt < 8; bolt++) {
+            const a = bolt / 8 * Math.PI * 2;
+            const lug = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 8), boltMat);
+            lug.position.set(Math.cos(a) * .32, Math.sin(a) * .32, side * .218);
+            wheel.add(lug);
+          }
+          wheels.push(wheel);
+        }
       }
     }
 
@@ -155,12 +215,19 @@ if (canvas && section) {
     ctx.fillStyle = "#f7f9fc";
     ctx.fillRect(0, 0, brand.width, brand.height);
     ctx.fillStyle = "#1457d9";
-    ctx.fillRect(34, 36, 220, 220);
+    ctx.beginPath();
+    ctx.roundRect(34, 36, 220, 220, 28);
+    ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.beginPath();
-    ctx.moveTo(83, 88); ctx.lineTo(116, 88); ctx.lineTo(151, 184);
-    ctx.lineTo(187, 88); ctx.lineTo(222, 88); ctx.lineTo(170, 210);
-    ctx.lineTo(137, 210); ctx.closePath();
+    ctx.moveTo(76, 82); ctx.lineTo(111, 82); ctx.lineTo(145, 177);
+    ctx.lineTo(180, 82); ctx.lineTo(216, 82); ctx.lineTo(165, 213);
+    ctx.lineTo(130, 213); ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#9bc2ff";
+    ctx.beginPath();
+    ctx.moveTo(163, 82); ctx.lineTo(202, 82); ctx.lineTo(159, 145);
+    ctx.lineTo(126, 145); ctx.closePath();
     ctx.fill();
     ctx.fillStyle = "#1457d9";
     ctx.font = "800 108px Arial, sans-serif";
@@ -219,7 +286,7 @@ if (canvas && section) {
       truck.position.set(0, 0, -travel);
       truck.rotation.y = heading + Math.sin(orbit * Math.PI * 2) * .018;
       truck.position.y = Math.sin(p * Math.PI * 5) * .012;
-      wheels.forEach(w => { w.rotation.x = -travel * .72; });
+      // Axles run across local Z, so the wheels must rotate around Z to roll forward.\n      const wheelSpin = -travel / .72;\n      wheels.forEach(w => { w.rotation.z = wheelSpin; });
 
       // Road paint and roadside reflectors slide towards camera as the truck advances.
       for (let i = 0; i < dashes.length; i++) {
