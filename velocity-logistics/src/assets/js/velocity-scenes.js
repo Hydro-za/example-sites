@@ -51,11 +51,13 @@ if (canvas && section) {
     scene.add(road);
 
     const edgeMat = new THREE.MeshStandardMaterial({ color: 0xb8c4d0, roughness: .75 });
+    const roadEdges = [];
     for (const x of [-8.15, 8.15]) {
       const edge = new THREE.Mesh(new THREE.PlaneGeometry(.12, 240), edgeMat);
       edge.rotation.x = -Math.PI / 2;
       edge.position.set(x, -.012, -42);
       scene.add(edge);
+      roadEdges.push(edge);
     }
     const dashMat = new THREE.MeshBasicMaterial({ color: 0xd9e0e7 });
     const dashes = [];
@@ -72,6 +74,7 @@ if (canvas && section) {
     const postMat = mat(0xaebdca, .48, .25);
     const reflectorMat = new THREE.MeshBasicMaterial({ color: 0xffd58a });
     const railMat = mat(0x71869b, .42, .42);
+    const rails = [];
     const roadsideProps = [];
     for (let z = -150; z < 72; z += 18) {
       for (const side of [-1, 1]) {
@@ -171,6 +174,13 @@ if (canvas && section) {
         scene.add(depot);
         depots.push(depot);
       }
+    }
+    for (const side of [-1, 1]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(.16, .2, 220), railMat);
+      rail.position.set(side * 9.35, .68, -42);
+      rail.castShadow = true;
+      scene.add(rail);
+      rails.push(rail);
     }
 
     const truck = new THREE.Group();
@@ -396,6 +406,8 @@ if (canvas && section) {
       // Road paint and roadside reflectors slide towards camera as the truck advances.
       road.position.z = -travel - 42;
       ground.position.z = -travel - 35;
+      roadEdges.forEach(edge => { edge.position.z = -travel - 42; });
+      rails.forEach(rail => { rail.position.z = -travel - 42; });
       scene.children.forEach(child => {
         if (child.userData.followsRoad) child.position.z = -travel + child.userData.offset;
       });
@@ -435,7 +447,7 @@ if (canvas && section) {
       );
       const lookAhead = -travel - transition * 3.8;
       camera.lookAt(0, 2.15 - transition * .15, lookAhead);
-      camera.fov = lerp(39, 42, transition);
+      camera.fov = mobile() ? lerp(48, 52, transition) : lerp(39, 44, transition);
       camera.updateProjectionMatrix();
 
       const reveal = smooth(.84, .985, p);
