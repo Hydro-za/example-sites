@@ -36,22 +36,22 @@ module.exports = {
 
   theme: {
     colors: {
-      primary: "#1457D9",
-      primaryDark: "#0D3EAA",
+      primary: "#EF6B35",
+      primaryDark: "#CF4E20",
       onPrimary: "#ffffff",
-      accent: "#6EA8FF",
-      ink: "#101B2D",
-      muted: "#596579",
-      line: "#E2E8F0",
-      surface: "#F3F6FA",
-      background: "#ffffff",
+      accent: "#EF6B35",
+      ink: "#171A1D",
+      muted: "#697078",
+      line: "#D9D9D5",
+      surface: "#EAE9E3",
+      background: "#F7F6F2",
     },
     fonts: {
       heading: '"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
       body: '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
       googleFontsUrl: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
     },
-    radius: "10px",
+    radius: "0px",
   },
 
   contact: {
