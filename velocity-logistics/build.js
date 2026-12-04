@@ -104,25 +104,8 @@ const R = {};
 R.hero = (s, from) => `
 <section class="hero hero--velocity cinematic-hero" id="top">
  <div class="cinematic-hero__stage" aria-hidden="true">
-  <div class="truck-scene">
-   <div class="truck-scene__glow"></div>
-   <div class="truck-3d-wrap">
-    <div class="truck-3d-model">
-     <div class="truck-trailer">
-      <i class="trailer-face trailer-side"></i><i class="trailer-face trailer-roof"></i><i class="trailer-face trailer-front"></i><i class="trailer-face trailer-rear"></i>
-      <i class="trailer-stripe"></i><i class="trailer-logo">VELOCITY</i>
-     </div>
-     <div class="truck-cab">
-      <i class="cab-face cab-side"></i><i class="cab-face cab-front"></i><i class="cab-face cab-roof"></i><i class="cab-face cab-back"></i>
-      <i class="cab-window"></i><i class="cab-grille"></i><i class="cab-bumper"></i><i class="cab-light cab-light--one"></i><i class="cab-light cab-light--two"></i>
-     </div>
-     <div class="truck-wheel truck-wheel--rear"><i></i></div><div class="truck-wheel truck-wheel--middle"><i></i></div><div class="truck-wheel truck-wheel--front"><i></i></div>
-     <div class="truck-shadow"></div>
-    </div>
-   </div>
-   <div class="truck-scene__road"><i></i><i></i><i></i></div>
-   <div class="truck-scene__caption">VELOCITY / ROAD FREIGHT</div>
-  </div><div class="cinematic-hero__shade"></div>
+  <canvas id="velocity-road-scene" aria-hidden="true"></canvas>
+  <div class="cinematic-hero__shade"></div>
  </div>
  <div class="hero__grid container cinematic-hero__content"><div class="hero__copy">
   <p class="hero__eyebrow"><span class="hero__eyebrow-line"></span>${esc(s.eyebrow || biz.name)}</p>
@@ -649,6 +632,7 @@ ${p.seo.keywords?.length ? `<meta name="keywords" content="${attr(p.seo.keywords
 <meta name="twitter:image" content="${attr(og)}">
 ${fonts}
 <link rel="stylesheet" href="${attr(prefixFor(key))}assets/css/styles.css">
+${key === "home" ? '<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>' : ""}
 <style>${themeCss()}</style>
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">${JSON.stringify(pageSchema(key))}</script>
@@ -661,7 +645,7 @@ ${body}
 ${footer(from)}
 ${key === "contact" ? "" : waFloat()}
 <script src="${attr(prefixFor(key))}assets/js/main.js" defer></script>
-${key === "home" ? `` : ""}
+${key === "home" ? '<script type="module" src="assets/js/velocity-scenes.js"></script>' : ""}
 </body>
 </html>
 `;
