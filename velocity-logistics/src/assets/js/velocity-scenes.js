@@ -15,18 +15,18 @@ if (canvas && section) {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x09182b);
-    scene.fog = new THREE.Fog(0x09182b, 42, 145);
+    scene.background = new THREE.Color(0xc4ced0);
+    scene.fog = new THREE.Fog(0xc4ced0, 48, 165);
     const camera = new THREE.PerspectiveCamera(34, 1, .1, 220);
-    scene.add(new THREE.HemisphereLight(0xe5efff, 0x182538, 2.15));
-    const key = new THREE.DirectionalLight(0xffe7d2, 3.25);
+    scene.add(new THREE.HemisphereLight(0xf4f5ee, 0x626b55, 2.25));
+    const key = new THREE.DirectionalLight(0xfff0d8, 3.05);
     key.position.set(-12, 20, 14);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     key.shadow.camera.left = -28; key.shadow.camera.right = 28;
     key.shadow.camera.top = 24; key.shadow.camera.bottom = -24;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x75aaff, 3.1);
+    const rim = new THREE.DirectionalLight(0xffdfbd, 1.15);
     rim.position.set(12, 10, -18);
     scene.add(rim);
     const mat = (color, roughness = .65, metalness = .05) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -37,8 +37,8 @@ if (canvas && section) {
     const rubber = mat(0x11151b, .94);
     const hub = mat(0x9da8b5, .32, .75);
     const chrome = mat(0xc5d0db, .25, .82);
-    const roadMat = mat(0x252d38, .96);
-    const groundMat = mat(0x101b29, 1);
+    const roadMat = mat(0x34383b, .98);
+    const groundMat = mat(0x68735a, 1);
 
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), groundMat);
     ground.rotation.x = -Math.PI / 2;
@@ -51,7 +51,7 @@ if (canvas && section) {
     road.receiveShadow = true;
     scene.add(road);
 
-    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xb8c4d0, roughness: .75 });
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xe3e0d5, roughness: .82 });
     const roadEdges = [];
     for (const x of [-8.15, 8.15]) {
       const edge = new THREE.Mesh(new THREE.PlaneGeometry(.12, 240), edgeMat);
@@ -60,7 +60,7 @@ if (canvas && section) {
       scene.add(edge);
       roadEdges.push(edge);
     }
-    const dashMat = new THREE.MeshBasicMaterial({ color: 0xd9e0e7 });
+    const dashMat = new THREE.MeshBasicMaterial({ color: 0xf0eee6 });
     const dashes = [];
     for (let z = -158; z < 80; z += 12) {
       const dash = new THREE.Mesh(new THREE.PlaneGeometry(.16, 5.4), dashMat);
@@ -93,11 +93,11 @@ if (canvas && section) {
       }
     }
     // Give the road a readable horizon: trees, hedges, light poles, signs and distant depots.
-    const trunkMat = mat(0x66513e, .95);
-    const leafMats = [mat(0x315c4d, .95), mat(0x47765b, .95), mat(0x26483f, .95)];
+    const trunkMat = mat(0x70543a, .98);
+    const leafMats = [mat(0x42613d, .98), mat(0x5d7544, .98), mat(0x304d35, .98)];
     const foliage = [];
     const lampMat = mat(0x9aa9b8, .42, .35);
-    const signFace = mat(0x174b9d, .5, .12);
+    const signFace = mat(0x315b43, .65, .04);
     for (let z = -138; z <= 60; z += 22) {
       for (const side of [-1, 1]) {
         const group = new THREE.Group();
@@ -161,14 +161,14 @@ if (canvas && section) {
       for (const side of [-1, 1]) {
         const depot = new THREE.Group();
         depot.position.set(side * 18.5, 0, z);
-        const building = new THREE.Mesh(new THREE.BoxGeometry(10, 6.5, 15), mat(0x526477, .9));
+        const building = new THREE.Mesh(new THREE.BoxGeometry(10, 6.5, 15), mat(0xb8b7ae, .92));
         building.position.y = 3.25;
         depot.add(building);
-        const roof = new THREE.Mesh(new THREE.BoxGeometry(10.6, .45, 15.6), mat(0x25394f, .7, .15));
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(10.6, .45, 15.6), mat(0x666b6c, .82, .08));
         roof.position.y = 6.7;
         depot.add(roof);
         for (let bay = -1; bay <= 1; bay++) {
-          const door = new THREE.Mesh(new THREE.BoxGeometry(.08, 3.4, 2.25), mat(0x192b3e, .8));
+          const door = new THREE.Mesh(new THREE.BoxGeometry(.08, 3.4, 2.25), mat(0x777c7d, .82));
           door.position.set(5.05, 2.05, bay * 4.2);
           depot.add(door);
         }
@@ -197,10 +197,10 @@ if (canvas && section) {
     // The model's nose points along local +X; its world heading is set down the road.
     box(truck, white, [9.1, 3.25, 2.72], [-1.45, 2.55, 0]);
     box(truck, mat(0xd0d8e2, .6), [9.12, .12, 2.75], [-1.45, .94, 0]);
-    box(truck, blue, [8.95, .13, 2.77], [-1.45, 1.12, 0]);
+    box(truck, mat(0xd5d9dc, .72, .08), [8.95, .13, 2.77], [-1.45, 1.12, 0]);
     for (const x of [-5.92, 3.02]) box(truck, chrome, [.08, 3.2, 2.78], [x, 2.55, 0]);
     box(truck, white, [.08, 3.1, 2.76], [3.12, 2.55, 0]);
-    box(truck, blue, [2.95, 2.9, 2.68], [4.65, 2.35, 0]);
+    box(truck, white, [2.95, 2.9, 2.68], [4.65, 2.35, 0]);
     box(truck, darkBlue, [2.55, .48, 2.72], [4.52, 1.12, 0]);
     // Panoramic split windshield with a deep frame, realistic lower cowl and wipers.
     box(truck, glass, [.12, 1.34, 2.38], [5.98, 2.76, 0]);
@@ -231,7 +231,7 @@ if (canvas && section) {
     box(truck, darkBlue, [.42, .28, 2.82], [6.05, .91, 0]);
     box(truck, chrome, [.16, .11, 2.58], [6.28, .98, 0]);
     for (const z of [-1.2, 1.2]) {
-      box(truck, blue, [.22, .25, .34], [6.19, .91, z]);
+      box(truck, white, [.22, .25, .34], [6.19, .91, z]);
       box(truck, chrome, [.12, .13, .12], [6.32, .72, z]);
     }
     // Wipers sit against the lower edge of the windscreen.
@@ -243,7 +243,7 @@ if (canvas && section) {
     box(truck, mat(0x1b2838, .7), [1.25, .48, .62], [2.35, .95, 0]);
 
     // Refined modern tractor cab: roof cap, aerodynamic visor, side steps and mirrors.
-    box(truck, blue, [1.95, .22, 2.56], [4.55, 3.86, 0]);
+    box(truck, white, [1.95, .22, 2.56], [4.55, 3.86, 0]);
     box(truck, darkBlue, [1.35, .13, 2.58], [5.02, 3.97, 0]);
     box(truck, white, [.5, .13, 2.62], [5.65, 1.5, 0]);
     for (const side of [-1, 1]) {
@@ -372,6 +372,19 @@ if (canvas && section) {
       (gltf) => {
         const model = gltf.scene;
         model.updateMatrixWorld(true);
+        model.traverse((node) => {
+          if (!node.isMesh) return;
+          node.castShadow = true;
+          node.receiveShadow = true;
+          const materials = Array.isArray(node.material) ? node.material : [node.material];
+          for (const material of materials) {
+            if (!material) continue;
+            if ("roughness" in material) material.roughness = Math.max(material.roughness ?? 0, .38);
+            if ("metalness" in material) material.metalness = Math.min(material.metalness ?? 0, .55);
+            if ("envMapIntensity" in material) material.envMapIntensity = .7;
+            material.needsUpdate = true;
+          }
+        });
         const bounds = new THREE.Box3().setFromObject(model);
         const center = bounds.getCenter(new THREE.Vector3());
         const scale = .72;
