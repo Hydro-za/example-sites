@@ -628,3 +628,32 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
       linear-gradient(90deg,rgba(4,12,24,.02),transparent 22%,transparent 78%,rgba(4,12,24,.02))!important;
   }
 }
+
+
+/* Natural daylight palette: neutral sky, open landscape and a light touch of brand blue. */
+.cinematic-hero,
+.cinematic-hero__stage{
+  background:linear-gradient(180deg,#b9c7c9 0%,#d1d5ce 42%,#89917c 73%,#667057 100%)!important;
+}
+.cinematic-hero__stage{
+  background:
+    linear-gradient(180deg,rgba(204,216,218,.96) 0%,rgba(190,201,195,.88) 42%,rgba(130,143,115,.7) 72%,rgba(91,103,77,.86) 100%),
+    linear-gradient(90deg,#c5d0d0,#9da99a)!important;
+}
+.cinematic-hero__shade{
+  background:
+    linear-gradient(90deg,rgba(20,27,28,.72) 0%,rgba(25,32,31,.48) 34%,rgba(25,32,31,.06) 68%,transparent 100%),
+    linear-gradient(0deg,rgba(25,31,27,.18),transparent 36%)!important;
+}
+.cinematic-hero .hero__eyebrow{color:#d9e6f0!important}
+.cinematic-hero h1:after{background:#1457d9!important}
+.cinematic-hero .btn--primary{background:#1457d9!important}
+.cinematic-hero__scroll{color:#f7f8f5!important}
+.cinematic-hero__scroll i{background:#dce5e8!important}
+@media(max-width:760px){
+  .cinematic-hero__shade{
+    background:
+      linear-gradient(180deg,rgba(18,25,25,.62) 0%,rgba(22,29,27,.32) 43%,rgba(22,29,27,.04) 100%),
+      linear-gradient(90deg,rgba(20,27,28,.14),transparent 28%,transparent 80%,rgba(20,27,28,.08))!important;
+  }
+}
