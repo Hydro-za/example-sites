@@ -10,7 +10,7 @@ if (canvas && section) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.16;
+    renderer.toneMappingExposure = 1.28;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -18,7 +18,8 @@ if (canvas && section) {
     scene.background = new THREE.Color(0xc4ced0);
     scene.fog = new THREE.Fog(0xc4ced0, 48, 165);
     const camera = new THREE.PerspectiveCamera(34, 1, .1, 220);
-    scene.add(new THREE.HemisphereLight(0xf4f5ee, 0x626b55, 2.25));
+    scene.add(new THREE.HemisphereLight(0xf4f5ee, 0x626b55, 2.35));
+    scene.add(new THREE.AmbientLight(0xffffff, .42));
     const key = new THREE.DirectionalLight(0xfff0d8, 3.05);
     key.position.set(-12, 20, 14);
     key.castShadow = true;
