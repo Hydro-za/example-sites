@@ -606,3 +606,25 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
       linear-gradient(90deg,rgba(4,12,24,.08),transparent 18%,transparent 82%,rgba(4,12,24,.08))!important;
   }
 }
+
+
+/* Make the live 3D scene brighter, sharper and easier to read at every viewport size. */
+.cinematic-hero__stage #velocity-road-scene{
+  filter:brightness(1.13) contrast(1.08) saturate(1.12);
+  image-rendering:auto;
+}
+.cinematic-hero__shade{
+  background:
+    linear-gradient(90deg,rgba(4,12,24,.24) 0%,rgba(4,12,24,.08) 38%,rgba(4,12,24,0) 78%),
+    linear-gradient(0deg,rgba(4,12,24,.2),transparent 36%)!important;
+}
+@media(max-width:760px){
+  .cinematic-hero__stage #velocity-road-scene{
+    filter:brightness(1.18) contrast(1.08) saturate(1.12);
+  }
+  .cinematic-hero__shade{
+    background:
+      linear-gradient(0deg,rgba(4,12,24,.62),rgba(4,12,24,.04) 74%),
+      linear-gradient(90deg,rgba(4,12,24,.02),transparent 22%,transparent 78%,rgba(4,12,24,.02))!important;
+  }
+}
