@@ -402,7 +402,8 @@ if (canvas && section) {
       truck.rotation.y = heading + Math.sin(orbit * Math.PI * 2) * .018;
       truck.position.y = Math.sin(p * Math.PI * 5) * .012;
       // Axles run across local Z, so the wheels must rotate around Z to roll forward.
-      const wheelSpin = -travel / .72;\n      wheels.forEach(w => { w.rotation.z = wheelSpin; });
+      const wheelSpin = -travel / .72;
+      wheels.forEach(w => { w.rotation.z = wheelSpin; });
 
       // Road paint and roadside reflectors slide towards camera as the truck advances.
       road.position.z = -travel - 42;
