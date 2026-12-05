@@ -591,3 +591,18 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
       linear-gradient(90deg,rgba(4,12,24,.22),transparent 35%,transparent 70%,rgba(4,12,24,.12))!important;
   }
 }
+
+
+/* Keep the road environment visible at both edges, especially on portrait screens. */
+.cinematic-hero__shade{
+  background:
+    linear-gradient(90deg,rgba(4,12,24,.42) 0%,rgba(4,12,24,.16) 34%,rgba(4,12,24,.015) 76%,rgba(4,12,24,.015) 100%),
+    linear-gradient(0deg,rgba(4,12,24,.34),transparent 38%,rgba(4,12,24,.04))!important;
+}
+@media(max-width:760px){
+  .cinematic-hero__shade{
+    background:
+      linear-gradient(0deg,rgba(4,12,24,.78),rgba(4,12,24,.12) 72%),
+      linear-gradient(90deg,rgba(4,12,24,.08),transparent 18%,transparent 82%,rgba(4,12,24,.08))!important;
+  }
+}
