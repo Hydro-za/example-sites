@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const canvas = document.getElementById("velocity-road-scene");
 const section = document.querySelector(".cinematic-hero");
@@ -6,10 +7,10 @@ if (canvas && section) {
   try {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.16;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -21,11 +22,11 @@ if (canvas && section) {
     const key = new THREE.DirectionalLight(0xffe7d2, 3.25);
     key.position.set(-12, 20, 14);
     key.castShadow = true;
-    key.shadow.mapSize.set(1536, 1536);
+    key.shadow.mapSize.set(2048, 2048);
     key.shadow.camera.left = -28; key.shadow.camera.right = 28;
     key.shadow.camera.top = 24; key.shadow.camera.bottom = -24;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x4c8fff, 2.5);
+    const rim = new THREE.DirectionalLight(0x75aaff, 3.1);
     rim.position.set(12, 10, -18);
     scene.add(rim);
     const mat = (color, roughness = .65, metalness = .05) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -359,7 +360,48 @@ if (canvas && section) {
     const signBack = new THREE.Mesh(new THREE.PlaneGeometry(6.55, 1.64), signMat);
     signBack.position.set(-1.5, 2.65, -1.371);
     signBack.rotation.y = Math.PI;
+
     truck.add(signBack);
+
+    // Replace the block-built placeholder with a detailed CC0 semi-truck model.
+    // The procedural truck remains as a fallback until the GLB has loaded successfully.
+    const modelRoot = new THREE.Group();
+    const modelLoader = new GLTFLoader();
+    modelLoader.load(
+      "https://tevy.dev/models/semi-truck/v1/lod0.glb",
+      (gltf) => {
+        const model = gltf.scene;
+        model.updateMatrixWorld(true);
+        const bounds = new THREE.Box3().setFromObject(model);
+        const center = bounds.getCenter(new THREE.Vector3());
+        const scale = .72;
+        model.scale.setScalar(scale);
+        model.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
+        modelRoot.add(model);
+        // Turn the tractor nose down the road toward the camera's final front view.
+        modelRoot.rotation.y = Math.PI;
+
+        // Apply the Velocity identity to both trailer sides without altering the source model.
+        const decalMaterial = new THREE.MeshBasicMaterial({
+          map: texture, transparent: true, side: THREE.DoubleSide,
+          toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2
+        });
+        for (const side of [-1, 1]) {
+          const decal = new THREE.Mesh(new THREE.PlaneGeometry(8, 2), decalMaterial);
+          decal.position.set(side * 1.205, 2.12, 2.55);
+          decal.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2;
+          modelRoot.add(decal);
+        }
+
+        // Keep the loaded model in the existing animated truck rig.
+        truck.children.forEach((child) => { child.visible = false; });
+        truck.add(modelRoot);
+        modelRoot.visible = true;
+        console.info("Velocity detailed truck model loaded");
+      },
+      undefined,
+      (error) => console.warn("Detailed truck model unavailable; using built-in fallback.", error)
+    );
 
     const underShadow = new THREE.Mesh(new THREE.CircleGeometry(5.8, 56), new THREE.MeshBasicMaterial({ color: 0x020812, transparent: true, opacity: .42 }));
     underShadow.rotation.x = -Math.PI / 2;
@@ -440,8 +482,8 @@ if (canvas && section) {
 
       // Finish squarely in front of the cab and hold that composed hero angle.
       const angle = lerp(-1.02, Math.PI, orbit);
-      const radius = mobile() ? lerp(20, 18.5, transition) : lerp(21, 19, transition);
-      const y = (mobile() ? 9.8 : 8.2) + Math.sin(orbit * Math.PI) * 1.7 - transition * .5;
+      const radius = mobile() ? lerp(15.5, 14.5, transition) : lerp(18, 16.5, transition);
+      const y = (mobile() ? 7.2 : 7.6) + Math.sin(orbit * Math.PI) * 1.1 - transition * .35;
       camera.position.set(
         truck.position.x + Math.sin(angle) * radius,
         y,
@@ -449,7 +491,7 @@ if (canvas && section) {
       );
       const lookAhead = -travel - transition * 3.8;
       camera.lookAt(0, 2.15 - transition * .15, lookAhead);
-      camera.fov = mobile() ? lerp(56, 60, transition) : lerp(43, 47, transition);
+      camera.fov = mobile() ? lerp(49, 51, transition) : lerp(41, 43, transition);
       camera.updateProjectionMatrix();
 
       const reveal = smooth(.84, .985, p);
