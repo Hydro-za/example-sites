@@ -100,7 +100,7 @@ if (canvas && section) {
     for (let z = -138; z <= 60; z += 22) {
       for (const side of [-1, 1]) {
         const group = new THREE.Group();
-        group.position.set(side * (13.5 + (Math.abs(z / 22) % 3) * 1.7), 0, z);
+        group.position.set(side * (11.8 + (Math.abs(z / 22) % 3) * 1.25), 0, z);
         const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.13, .2, 2.5, 8), trunkMat);
         trunk.position.y = 1.25;
         trunk.castShadow = true;
@@ -123,7 +123,7 @@ if (canvas && section) {
     for (let z = -132; z <= 60; z += 48) {
       for (const side of [-1, 1]) {
         const lamp = new THREE.Group();
-        lamp.position.set(side * 12.1, 0, z);
+        lamp.position.set(side * 10.8, 0, z);
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(.07, .1, 7.2, 10), lampMat);
         pole.position.y = 3.6;
         lamp.add(pole);
@@ -141,7 +141,7 @@ if (canvas && section) {
     for (const z of [-96, -12, 72]) {
       for (const side of [-1, 1]) {
         const signGroup = new THREE.Group();
-        signGroup.position.set(side * 11.7, 0, z);
+        signGroup.position.set(side * 10.6, 0, z);
         const post = new THREE.Mesh(new THREE.BoxGeometry(.13, 3.3, .13), lampMat);
         post.position.y = 1.65;
         signGroup.add(post);
@@ -159,7 +159,7 @@ if (canvas && section) {
     for (const z of [-110, -35, 40]) {
       for (const side of [-1, 1]) {
         const depot = new THREE.Group();
-        depot.position.set(side * 24, 0, z);
+        depot.position.set(side * 18.5, 0, z);
         const building = new THREE.Mesh(new THREE.BoxGeometry(10, 6.5, 15), mat(0x526477, .9));
         building.position.y = 3.25;
         depot.add(building);
@@ -401,7 +401,8 @@ if (canvas && section) {
       truck.position.set(0, 0, -travel);
       truck.rotation.y = heading + Math.sin(orbit * Math.PI * 2) * .018;
       truck.position.y = Math.sin(p * Math.PI * 5) * .012;
-      // Axles run across local Z, so the wheels must rotate around Z to roll forward.\n      const wheelSpin = -travel / .72;\n      wheels.forEach(w => { w.rotation.z = wheelSpin; });
+      // Axles run across local Z, so the wheels must rotate around Z to roll forward.
+      const wheelSpin = -travel / .72;\n      wheels.forEach(w => { w.rotation.z = wheelSpin; });
 
       // Road paint and roadside reflectors slide towards camera as the truck advances.
       road.position.z = -travel - 42;
@@ -438,7 +439,7 @@ if (canvas && section) {
 
       // Finish squarely in front of the cab and hold that composed hero angle.
       const angle = lerp(-1.02, Math.PI, orbit);
-      const radius = lerp(21, 19, transition);
+      const radius = mobile() ? lerp(20, 18.5, transition) : lerp(21, 19, transition);
       const y = (mobile() ? 9.8 : 8.2) + Math.sin(orbit * Math.PI) * 1.7 - transition * .5;
       camera.position.set(
         truck.position.x + Math.sin(angle) * radius,
@@ -447,7 +448,7 @@ if (canvas && section) {
       );
       const lookAhead = -travel - transition * 3.8;
       camera.lookAt(0, 2.15 - transition * .15, lookAhead);
-      camera.fov = mobile() ? lerp(48, 52, transition) : lerp(39, 44, transition);
+      camera.fov = mobile() ? lerp(56, 60, transition) : lerp(43, 47, transition);
       camera.updateProjectionMatrix();
 
       const reveal = smooth(.84, .985, p);
