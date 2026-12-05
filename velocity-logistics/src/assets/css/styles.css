@@ -657,3 +657,24 @@ input:focus,select:focus,textarea:focus{outline-color:#1457d9}
       linear-gradient(90deg,rgba(20,27,28,.14),transparent 28%,transparent 80%,rgba(20,27,28,.08))!important;
   }
 }
+
+
+/* Premium stylized 3D finish: keep the model look, but reveal its shape in daylight. */
+.cinematic-hero__stage #velocity-road-scene{
+  filter:brightness(1.28) contrast(1.045) saturate(1.06)!important;
+}
+.cinematic-hero__shade{
+  background:
+    linear-gradient(90deg,rgba(24,31,29,.28) 0%,rgba(24,31,29,.12) 35%,rgba(24,31,29,.015) 72%,transparent 100%),
+    linear-gradient(0deg,rgba(24,31,29,.12),transparent 40%)!important;
+}
+@media(max-width:760px){
+  .cinematic-hero__stage #velocity-road-scene{
+    filter:brightness(1.32) contrast(1.04) saturate(1.05)!important;
+  }
+  .cinematic-hero__shade{
+    background:
+      linear-gradient(180deg,rgba(24,31,29,.16) 0%,rgba(24,31,29,.08) 46%,rgba(24,31,29,.015) 100%),
+      linear-gradient(90deg,rgba(24,31,29,.04),transparent 24%,transparent 78%,rgba(24,31,29,.04))!important;
+  }
+}
